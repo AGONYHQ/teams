@@ -1,298 +1,124 @@
-# AGONY Esports HQ
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090511">
+  <meta name="description" content="AGONYHQ — competitive Fortnite esports. Meet the founders, staff, and community.">
+  <meta property="og:title" content="AGONYHQ | Competitive Esports">
+  <meta property="og:description" content="One name. One standard. AGONYHQ.">
+  <meta property="og:type" content="website">
+  <title>AGONYHQ — Competitive Esports</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#090511;--bg2:#10091b;--panel:#151020;--panel2:#1b1429;--purple:#a66cff;--purple2:#6f36c9;--lilac:#dfc9ff;--white:#f8f4ff;--muted:#a69bb8;--line:rgba(211,184,255,.16);--max:1200px;--ease:cubic-bezier(.2,.75,.25,1)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 80% 0%,rgba(120,61,201,.17),transparent 36%),radial-gradient(ellipse at 0% 55%,rgba(92,42,153,.12),transparent 34%),linear-gradient(180deg,#0b0612,#08040e)}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}.topbar{position:sticky;top:0;z-index:50;background:rgba(9,5,17,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:25px}.brand{display:flex;align-items:center;gap:12px;font-size:.92rem;font-weight:900;letter-spacing:.2em}.brand img{width:43px;height:43px;object-fit:contain;filter:drop-shadow(0 0 13px #8b50d888)}.nav-links{display:flex;align-items:center;gap:30px;color:#c8bdd8;font-size:.83rem;font-weight:700}.nav-links a:not(.nav-cta){transition:color .2s}.nav-links a:not(.nav-cta):hover{color:#d7baff}.nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;border-radius:8px;font-size:.82rem;font-weight:900;letter-spacing:.04em;background:linear-gradient(120deg,#b37aff,#7135c8);color:white;border:1px solid rgba(255,255,255,.2);box-shadow:0 9px 28px #773dc944;transition:transform .22s var(--ease),filter .22s,box-shadow .22s}.nav-cta:hover,.button:hover{transform:translateY(-3px);filter:brightness(1.1);box-shadow:0 14px 35px #773dc966}.button.secondary{background:rgba(255,255,255,.035);border:1px solid rgba(214,188,255,.3);box-shadow:none;color:#eee4ff}.menu{display:none;background:transparent;color:white;border:1px solid var(--line);border-radius:8px;padding:9px 12px}.mobile-links{display:none;padding:0 22px 20px;gap:15px;flex-direction:column;color:#d8cce9;font-size:.9rem;font-weight:700}.mobile-links.open{display:flex}
+    .hero{position:relative;padding:62px 0 92px;overflow:hidden}.hero:before{content:"";position:absolute;width:680px;height:680px;border:1px solid rgba(194,151,255,.08);border-radius:50%;left:50%;top:-355px;transform:translateX(-50%);box-shadow:0 0 0 55px rgba(194,151,255,.018),0 0 0 110px rgba(194,151,255,.014);pointer-events:none}.hero-content{position:relative;text-align:center}.hero-topline{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:20px;color:#c5a5f4;font-size:.67rem;font-weight:900;letter-spacing:.28em;text-transform:uppercase}.live-dot{width:7px;height:7px;border-radius:50%;background:#b58aff;box-shadow:0 0 14px #b58aff}.hero-art{position:relative;max-width:1080px;margin:0 auto 36px;border:1px solid rgba(218,191,255,.32);border-radius:18px;overflow:hidden;background:#f3eafa;box-shadow:0 28px 85px rgba(0,0,0,.42),0 0 55px rgba(130,71,206,.16)}.hero-art:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(9,5,17,.05),transparent 55%,rgba(9,5,17,.05))}.hero-art img{display:block;width:100%;height:auto}.hero h1{margin:0;font-family:'Barlow Condensed',Impact,sans-serif;font-size:clamp(4.8rem,13vw,10rem);line-height:.82;font-weight:900;letter-spacing:.015em;text-transform:uppercase;background:linear-gradient(180deg,#fff 0%,#e9dcff 40%,#9c76cb 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 12px 30px rgba(143,83,220,.18))}.hero-copy{max-width:590px;margin:23px auto 29px;color:#b8acc9;font-size:1rem;line-height:1.85}.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.hero-mark{position:absolute;width:clamp(260px,42vw,520px);right:-210px;top:40%;opacity:.035;pointer-events:none}
+    .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.018);overflow:hidden}.ticker-track{display:flex;justify-content:center;align-items:center;gap:30px;padding:13px 15px;color:#bba5dc;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:800;letter-spacing:.22em;white-space:nowrap}.ticker-track span:nth-child(even){color:#70538f;font-size:.75rem}
+    section.section{padding:100px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:34px}.kicker{color:#bd94f1;font-size:.68rem;font-weight:900;letter-spacing:.3em;text-transform:uppercase}.section-title{margin:8px 0 0;font-family:'Barlow Condensed',Impact,sans-serif;font-size:clamp(2.8rem,6vw,4.6rem);line-height:.95;letter-spacing:.015em;text-transform:uppercase}.section-title span{color:#a76cf1}.section-desc{max-width:520px;margin:0;color:var(--muted);font-size:.92rem;line-height:1.8}.roster-panel{position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:32px;padding:38px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(120deg,rgba(137,78,207,.14),rgba(255,255,255,.025) 65%),#100b19}.roster-panel:after{content:"";position:absolute;width:300px;height:300px;border:1px solid rgba(196,157,255,.12);border-radius:50%;right:-90px;top:-150px;box-shadow:0 0 0 35px rgba(196,157,255,.025),0 0 0 70px rgba(196,157,255,.02)}.roster-copy{position:relative;z-index:1}.roster-copy h3{margin:7px 0 10px;font-family:'Barlow Condensed',sans-serif;font-size:2.3rem;line-height:1.05;text-transform:uppercase}.roster-copy p{max-width:490px;margin:0;color:var(--muted);font-size:.9rem}.roster-side{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:170px;border-left:1px solid var(--line)}.roster-emblem{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 0 28px rgba(164,106,255,.55))}.soon{position:absolute;bottom:0;color:#c4a5ef;font-size:.62rem;font-weight:900;letter-spacing:.25em}
+    .founders{background:linear-gradient(180deg,transparent,rgba(79,43,125,.075),transparent)}.founder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.founder-card{position:relative;min-height:320px;padding:28px;border:1px solid rgba(197,164,255,.22);border-radius:17px;overflow:hidden;background:linear-gradient(145deg,rgba(38,25,57,.95),rgba(15,10,23,.98) 70%);transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}.founder-card:hover{transform:translateY(-7px);border-color:rgba(196,150,255,.65);box-shadow:0 24px 60px rgba(0,0,0,.3),0 0 34px rgba(136,75,211,.13)}.founder-card:before{content:"";position:absolute;width:260px;height:260px;right:-85px;bottom:-115px;border:1px solid rgba(196,154,255,.13);border-radius:50%;box-shadow:0 0 0 25px rgba(196,154,255,.025),0 0 0 50px rgba(196,154,255,.018)}.card-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}.card-index{color:#7f6b99;font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;letter-spacing:.12em}.card-label{padding:6px 10px;border:1px solid rgba(195,157,255,.22);border-radius:99px;color:#c8a8f4;font-size:.56rem;font-weight:900;letter-spacing:.16em}.founder-main{display:flex;align-items:center;gap:22px;margin:30px 0 25px;position:relative;z-index:1}.avatar{width:104px;height:104px;flex:0 0 104px;display:grid;place-items:center;border-radius:20px;border:1px solid rgba(214,185,255,.3);background:radial-gradient(circle at 50% 30%,rgba(168,109,255,.25),rgba(255,255,255,.025));box-shadow:inset 0 0 25px rgba(173,124,255,.08),0 0 28px rgba(141,84,222,.12)}.avatar img{width:85px;height:85px;object-fit:contain;filter:drop-shadow(0 0 12px rgba(169,112,255,.48))}.role{color:#b990eb;font-size:.64rem;font-weight:900;letter-spacing:.24em;text-transform:uppercase}.founder-card h3{margin:3px 0 0;font-family:'Barlow Condensed',sans-serif;font-size:3rem;line-height:1;text-transform:uppercase;letter-spacing:.025em}.founder-foot{display:flex;justify-content:space-between;gap:15px;position:relative;z-index:1;padding-top:15px;border-top:1px solid rgba(197,164,255,.14);color:#857494;font-size:.58rem;font-weight:900;letter-spacing:.2em}
+    .staff-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.staff-card{padding:23px 18px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,rgba(33,23,49,.95),rgba(16,11,24,.95));transition:transform .22s,border-color .22s}.staff-card:hover{transform:translateY(-5px);border-color:rgba(189,145,255,.55)}.staff-icon{width:48px;height:48px;display:grid;place-items:center;margin-bottom:20px;border-radius:13px;background:rgba(159,105,239,.11);border:1px solid rgba(194,160,255,.2)}.staff-icon img{width:38px;height:38px;object-fit:contain}.staff-card .role{font-size:.58rem}.staff-card h3{margin:6px 0 0;font-size:1rem;font-weight:800}.staff-note{margin-top:20px;color:#8e829e;font-size:.75rem}
+    .join-panel{position:relative;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:45px 48px;border:1px solid rgba(203,169,255,.28);border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 85% 0%,rgba(162,103,255,.27),transparent 45%),linear-gradient(110deg,#211333,#100a1b 68%)}.join-panel:after{content:"";position:absolute;width:270px;height:270px;right:20%;top:-195px;border:1px solid rgba(220,195,255,.15);border-radius:50%;box-shadow:0 0 0 30px rgba(220,195,255,.025),0 0 0 60px rgba(220,195,255,.02)}.join-copy,.join-panel .button{position:relative;z-index:1}.join-copy h2{margin:7px 0;font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.5rem,5vw,4rem);line-height:.95;text-transform:uppercase}.join-copy p{margin:10px 0 0;color:#b7a9c9;font-size:.9rem}.footer{margin-top:100px;padding:65px 0 26px;border-top:1px solid var(--line);background:rgba(5,3,9,.55);text-align:center}.footer-logo{width:62px;height:62px;object-fit:contain;filter:drop-shadow(0 0 17px rgba(157,98,255,.45))}.footer h2{margin:12px 0 0;font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;letter-spacing:.2em}.footer-sub{color:#a985d5;font-size:.62rem;font-weight:900;letter-spacing:.28em;text-transform:uppercase}.socials{display:flex;justify-content:center;gap:10px;margin:25px 0 35px}.social{width:43px;height:43px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:#d8c9e9;background:rgba(255,255,255,.025);transition:transform .2s,border-color .2s,background .2s}.social:hover{transform:translateY(-4px);border-color:#a66cff;background:rgba(155,99,239,.15)}.social svg{width:18px;height:18px;fill:currentColor}.footer-bottom{display:flex;justify-content:space-between;gap:18px;padding-top:18px;border-top:1px solid rgba(210,185,255,.1);color:#766b82;font-size:.68rem}.footer-bottom a:hover{color:#c5a6ed}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}.reveal.visible{opacity:1;transform:none}
 
-```tsx
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+    /* AGONYHQ signature upgrade */
+    :root{--acid:#c6a2ff;--glass:rgba(255,255,255,.035)}
+    body{background-image:radial-gradient(ellipse at 50% 14%,rgba(129,70,203,.13),transparent 34%),radial-gradient(ellipse at 90% 72%,rgba(91,45,147,.1),transparent 28%)}
+    ::selection{background:#9a63e8;color:#fff}
+    .scroll-progress{position:fixed;z-index:100;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,#7c3bd1,#e2caff);box-shadow:0 0 14px #a66cff;pointer-events:none}
+    .nav{height:86px}.brand{font-size:1rem}.brand img{width:49px;height:49px}
+    .hero{padding-top:48px}.hero-art{box-shadow:0 32px 100px rgba(0,0,0,.48),0 0 0 7px rgba(255,255,255,.018),0 0 70px rgba(130,71,206,.2);transform:perspective(1400px) rotateX(1deg)}.hero-art img{aspect-ratio:3/1;object-fit:cover}
+    .hero h1{font-size:clamp(4.3rem,11vw,9rem);letter-spacing:-.015em}.hero h1 .outline{color:transparent;-webkit-text-stroke:1px rgba(213,185,255,.75);filter:none}
+    .hero-copy{font-size:1.04rem}.hero-topline{padding:8px 14px;border:1px solid rgba(197,164,255,.17);border-radius:99px;width:max-content;max-width:100%;margin:0 auto 20px;background:rgba(255,255,255,.025)}
+    .button{min-height:48px}.button:focus-visible,.nav a:focus-visible,.menu:focus-visible,.social:focus-visible{outline:2px solid #e1caff;outline-offset:4px}
+    .ticker-track{animation:tickerDrift 28s linear infinite;width:max-content;min-width:100%;justify-content:flex-start}.ticker:hover .ticker-track{animation-play-state:paused}@keyframes tickerDrift{from{transform:translateX(0)}to{transform:translateX(-25%)}}
+    .focus-section{padding:42px 0 92px}.focus-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.focus-card{position:relative;min-height:205px;padding:26px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,rgba(35,23,52,.85),rgba(13,9,20,.92));overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}.focus-card:hover{transform:translateY(-6px);border-color:rgba(198,162,255,.55);box-shadow:0 18px 45px rgba(0,0,0,.25)}.focus-card:after{content:attr(data-number);position:absolute;right:18px;bottom:-28px;font:900 8rem/.9 'Barlow Condensed',sans-serif;color:rgba(187,144,245,.055)}.focus-icon{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(196,157,255,.25);border-radius:12px;color:#d9c2ff;background:rgba(158,103,239,.1);font-size:1.2rem}.focus-card h3{margin:19px 0 7px;font:800 1.45rem 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase}.focus-card p{max-width:290px;margin:0;color:#a99bb9;font-size:.82rem;line-height:1.75}
+    .section-head{margin-bottom:40px}.section-title{letter-spacing:.025em}.founder-card{min-height:340px;padding:32px}.founder-card:after{content:'AGONY';position:absolute;right:-8px;top:85px;font:900 5.5rem/.9 'Barlow Condensed',sans-serif;letter-spacing:-.03em;color:rgba(255,255,255,.025);transform:rotate(-90deg);transform-origin:right top}.founder-card h3{font-size:3.5rem}.avatar{border-radius:24px;width:116px;height:116px;flex-basis:116px}.avatar img{width:98px;height:98px}.founder-foot{font-size:.62rem}.staff-card{position:relative;overflow:hidden}.staff-card:after{content:'✦';position:absolute;right:13px;top:10px;color:rgba(198,162,255,.13);font-size:2.4rem}.staff-card h3{font-family:'Barlow Condensed',sans-serif;font-size:1.35rem;letter-spacing:.04em}.staff-icon{width:58px;height:58px}.staff-icon img{width:48px;height:48px}
+    .join-panel{padding:55px 58px}.join-copy h2{font-size:clamp(2.8rem,5vw,4.5rem)}.join-panel .button{min-width:205px}
+    .footer{position:relative}.footer:before{content:'';position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(500px,70%);height:1px;background:linear-gradient(90deg,transparent,#9b68db,transparent)}
+    .back-top{position:fixed;right:22px;bottom:22px;z-index:40;width:46px;height:46px;display:grid;place-items:center;border:1px solid rgba(202,169,255,.3);border-radius:13px;background:rgba(24,15,36,.9);color:#eadfff;font-size:1.2rem;opacity:0;visibility:hidden;transform:translateY(10px);transition:.2s;backdrop-filter:blur(12px)}.back-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s var(--ease)}.reveal.visible{opacity:1;transform:translateY(0)}
+    @media(max-width:850px){.focus-grid{grid-template-columns:1fr 1fr}.focus-card:last-child{grid-column:1/-1}}
+    @media(max-width:680px){.nav{height:70px}.brand img{width:42px;height:42px}.hero{padding-top:30px}.hero-art img{aspect-ratio:2.3/1}.hero h1{font-size:clamp(3.7rem,15vw,6rem)}.focus-grid{grid-template-columns:1fr}.focus-card:last-child{grid-column:auto}.focus-card{min-height:170px}.founder-card{padding:24px;min-height:300px}.founder-card h3{font-size:2.9rem}.avatar{width:94px;height:94px;flex-basis:94px}.avatar img{width:80px;height:80px}.join-panel{padding:34px 24px}.ticker-track{animation-duration:20s}}
+    @media(prefers-reduced-motion:reduce){.ticker-track{animation:none}.reveal{opacity:1;transform:none}}
 
-import banner from "@/assets/agony-banner.png.asset.json";
-import emblem from "@/assets/agony-emblem.png.asset.json";
-
-const DISCORD_URL = "https://discord.gg/9tCTDyVk6c";
-
-const roster: { name: string; region: string; photo: string }[] = [];
-
-// Placeholder staff until the real names and roles are provided.
-const staff = [
-  { id: "founder", name: "Vyzno", role: "Founder" },
-  { id: "co-founder", name: "Alex", role: "Founder" },
-  { id: "manager", name: "𝚂𝚙𝚒𝚔𝚢𝚢, Apollo, Scar, hwip2", role: "Team Manager" },
-];
-
-const socials = [
-  {
-    label: "Discord",
-    href: DISCORD_URL,
-    path: "M20 5.3A18 18 0 0 0 15.6 4l-.6 1.2a16 16 0 0 0-6 0L8.4 4A18 18 0 0 0 4 5.3 19 19 0 0 0 .7 18a18 18 0 0 0 5.5 2.8l1.1-1.8a11 11 0 0 1-1.8-.9l.4-.3a13 13 0 0 0 12.2 0l.4.3-1.8.9 1.1 1.8A18 18 0 0 0 23.3 18 19 19 0 0 0 20 5.3ZM8.3 15.3c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Zm7.4 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Z",
-  },
-  {
-    label: "YouTube",
-    href: "https://www.youtube.com/@AgonyHQEsports",
-    path: "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z",
-  },
-  {
-    label: "TikTok",
-    href: "https://tiktok.com/@agonyesports2x",
-    path: "M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.6 1.5V6.7a4.7 4.7 0 0 1-4.6-4.7Z",
-  },
-  {
-    label: "X",
-    href: "https://x.com/@TeamAgony__/",
-    path: "M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z",
-  },
-  {
-    label: "Twitch",
-    href: "https://www.twitch.tv/agonyhqesports?sr=a",
-    path: "M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z",
-  },
-];
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "AGONY Esports HQ — AGONYHQ Fortnite Team | Est. 2026" },
-      {
-        name: "description",
-        content:
-          "AGONY Esports HQ (AGONYHQ) is a competitive Fortnite esports team, est. 2026. Meet the pro roster and follow AGONY on TikTok, Twitch and Discord.",
-      },
-      { property: "og:title", content: "AGONY — AGONYHQ Fortnite Division" },
-      {
-        property: "og:description",
-        content: "Five players, one lobby. Meet the AGONYHQ Fortnite roster.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: Index,
-});
-
-const navLink = "text-sm font-medium text-muted-foreground transition-colors hover:text-foreground";
-const discordButton =
-  "rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:bg-primary-glow";
-
-function Index() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const closeMenu = () => setMenuOpen(false);
-
-  return (
-    <div className="min-h-screen bg-background font-sans text-foreground">
-      <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-          <a href="#top" className="flex items-center gap-2">
-            <img
-              src={emblem.url}
-              alt="AGONYHQ emblem"
-              width={678}
-              height={514}
-              draggable={false}
-              className="h-8 w-auto"
-            />
-            <span className="font-display text-lg font-black tracking-widest">AGONY</span>
-          </a>
-          <nav className="hidden items-center gap-8 md:flex">
-            <a href="#roster" className={navLink}>
-              Roster
-            </a>
-            <a href="#staff" className={navLink}>
-              Staff
-            </a>
-            <a href="#community" className={navLink}>
-              Community
-            </a>
-            <a href={DISCORD_URL} target="_blank" rel="noreferrer" className={discordButton}>
-              Join Discord
-            </a>
-          </nav>
-          <button
-            type="button"
-            className="rounded-md border border-border px-3 py-2 text-sm md:hidden"
-            aria-expanded={menuOpen}
-            aria-label="Toggle menu"
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            Menu
-          </button>
-        </div>
-        {menuOpen && (
-          <nav className="flex flex-col gap-4 border-t border-border px-4 py-4 md:hidden">
-            <a href="#roster" className={navLink} onClick={closeMenu}>
-              Roster
-            </a>
-            <a href="#staff" className={navLink} onClick={closeMenu}>
-              Staff
-            </a>
-            <a href="#community" className={navLink} onClick={closeMenu}>
-              Community
-            </a>
-            <a
-              href={DISCORD_URL}
-              target="_blank"
-              rel="noreferrer"
-              className={`${discordButton} text-center`}
-              onClick={closeMenu}
-            >
-              Join Discord
-            </a>
-          </nav>
-        )}
-      </header>
-
-      <section id="top" className="relative overflow-hidden bg-hero-glow">
-        <div className="mx-auto flex max-w-6xl flex-col items-center px-4 py-24 text-center sm:py-32">
-          <img
-            src={emblem.url}
-            alt="AGONYHQ emblem"
-            width={678}
-            height={514}
-            fetchPriority="high"
-            draggable={false}
-            className="h-32 w-auto drop-shadow-[0_0_40px_var(--primary)] sm:h-44"
-          />
-          <p className="mt-8 font-display text-xs tracking-[0.4em] text-silver">
-            AGONYHQ · EST. 2026
-          </p>
-          <h1 className="mt-3 font-display text-6xl font-black tracking-tight text-chrome sm:text-8xl">
-            AGONY
-          </h1>
-          <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-            Five players, one lobby. We drop, we rotate, we hold the endgame — chase us through the
-            FNCS.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a
-              href="#roster"
-              className="rounded-md bg-primary px-7 py-3 font-semibold text-primary-foreground shadow-glow transition hover:bg-primary-glow"
-            >
-              Meet the Roster
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section id="roster" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20">
-        <div className="mb-10">
-          <p className="font-display text-xs tracking-[0.3em] text-primary-glow uppercase">
-            Fortnite
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-extrabold text-chrome sm:text-4xl">
-            Pro Roster
-          </h2>
-        </div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-          {roster.map((player) => (
-            <article
-              key={player.name}
-              className="group relative overflow-hidden rounded-xl border border-border bg-card p-5 transition hover:-translate-y-1 hover:border-primary hover:shadow-glow"
-            >
-              <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-lg bg-jersey ring-1 ring-primary/25 ring-inset">
-                <img
-                  src={player.photo}
-                  alt={`${player.name} player photo`}
-                  width={712}
-                  height={622}
-                  loading="lazy"
-                  className="absolute inset-0 size-full object-cover"
-                />
-                <span className="absolute top-2 left-2 rounded bg-primary px-1.5 py-0.5 font-display text-[9px] font-black tracking-[0.2em] text-primary-foreground">
-                  PRO
-                </span>
-                <span className="absolute bottom-2 left-2 font-display text-[10px] font-bold tracking-[0.22em] text-silver">
-                  {player.region}
-                </span>
-              </div>
-              <h3 className="mt-4 font-display text-xl font-extrabold">{player.name}</h3>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="staff" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20">
-        <div className="mb-10">
-          <p className="font-display text-xs tracking-[0.3em] text-primary-glow uppercase">
-            Meet the
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-extrabold text-chrome sm:text-4xl">
-            Founders / Main Staff Team
-          </h2>
-        </div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-          {staff.map((member) => (
-            <article
-              key={member.id}
-              className="group relative overflow-hidden rounded-xl border border-border bg-card p-5 transition hover:-translate-y-1 hover:border-primary hover:shadow-glow"
-            >
-              <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-lg bg-jersey ring-1 ring-primary/25 ring-inset">
-                <img
-                  src={emblem.url}
-                  alt=""
-                  width={678}
-                  height={514}
-                  loading="lazy"
-                  draggable={false}
-                  className="h-auto w-3/5 opacity-80"
-                />
-                <span className="absolute top-2 left-2 rounded bg-primary px-1.5 py-0.5 font-display text-[9px] font-black tracking-[0.2em] text-primary-foreground uppercase">
-                  Staff
-                </span>
-              </div>
-              <h3 className="mt-4 font-display text-xl font-extrabold">{member.role}</h3>
-              {member.name && <p className="mt-1 text-sm text-muted-foreground">{member.name}</p>}
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section aria-label="AGONYHQ banner" className="mx-auto max-w-6xl px-4 pt-16">
-        <img
-          src={banner.url}
-          alt="AGONYHQ — Est. 2026. Follow the squad on Discord, YouTube, TikTok, X and Twitch."
-          width={1080}
-          height={360}
-          loading="lazy"
-          className="w-full rounded-xl border border-border shadow-glow"
-        />
-      </section>
-
-      <footer id="community" className="scroll-mt-20">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-4 py-16 text-center">
-          <img
-            src={emblem.url}
-            alt="AGONYHQ emblem"
-            width={678}
-            height={514}
-            loading="lazy"
-            draggable={false}
-            className="h-12 w-auto"
-          />
-          <p className="font-display text-xl font-black tracking-widest text-chrome">
-            JOIN THE AGONY
-          </p>
-          <p className="font-display text-sm font-bold tracking-[0.25em] text-primary-glow uppercase">
-            Follow Our Socials!
-          </p>
-          <div className="flex flex-wrap justify-center gap-3">
-            {socials.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={social.label}
-                className="flex size-11 items-center justify-center rounded-full border border-border text-silver transition hover:border-primary hover:bg-primary hover:text-primary-foreground"
-              >
-                <svg viewBox="0 0 24 24" className="size-5 fill-current" aria-hidden="true">
-                  <path d={social.path} />
-                </svg>
-              </a>
-            ))}
-          </div>
-          <p className="text-xs text-muted-foreground">© 2026 AGONYHQ. All rights reserved.</p>
-        </div>
-      </footer>
+    @media(max-width:850px){.nav-links{gap:18px}.staff-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{display:block}.section-desc{margin-top:17px}.roster-panel{grid-template-columns:1fr}.roster-side{min-height:130px;border-left:0;border-top:1px solid var(--line);padding-top:20px}.join-panel{padding:38px 30px}}
+    @media(max-width:680px){.wrap{width:min(var(--max),calc(100% - 32px))}.nav{height:70px}.nav-links{display:none}.menu{display:block}.hero{padding:36px 0 70px}.hero-art{border-radius:11px;margin-bottom:30px}.hero-topline{font-size:.57rem;letter-spacing:.18em}.hero-copy{font-size:.9rem}.ticker-track{justify-content:flex-start;gap:22px}.section{padding:72px 0!important}.founder-grid{grid-template-columns:1fr}.founder-card{min-height:290px;padding:23px}.founder-main{gap:17px}.avatar{width:86px;height:86px;flex-basis:86px}.avatar img{width:72px;height:72px}.founder-card h3{font-size:2.5rem}.staff-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.staff-card{padding:18px 14px}.join-panel{display:block;padding:32px 24px}.join-panel .button{margin-top:22px}.footer{margin-top:70px}.footer-bottom{flex-direction:column;align-items:center}}
+    @media(max-width:390px){.brand{font-size:.78rem;letter-spacing:.14em}.brand img{width:37px;height:37px}.hero h1{font-size:4.4rem}.hero-actions>*{width:100%}.founder-main{align-items:flex-start;flex-direction:column}.founder-card{min-height:330px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="AGONYHQ home"><img src="logo.webp" alt="AGONYHQ emblem"><span>AGONYHQ</span></a>
+      <nav class="nav-links" aria-label="Main navigation"><a href="#roster">Roster</a><a href="#founders">Founders</a><a href="#staff">Staff</a><a href="#community">Community</a><a class="nav-cta" href="https://discord.gg/9tCTDyVk6c" target="_blank" rel="noopener noreferrer">JOIN DISCORD <span aria-hidden="true">↗</span></a></nav>
+      <button class="menu" id="menuButton" aria-expanded="false" aria-controls="mobileLinks">MENU</button>
     </div>
-  );
-}
-```
+    <nav class="mobile-links" id="mobileLinks" aria-label="Mobile navigation"><a href="#roster">Roster</a><a href="#founders">Founders</a><a href="#staff">Staff</a><a href="#community">Community</a><a href="https://discord.gg/9tCTDyVk6c" target="_blank" rel="noopener noreferrer">Join Discord ↗</a></nav>
+  </header>
+  <main id="top">
+    <section class="hero"><div class="wrap hero-content">
+      <div class="hero-topline"><span class="live-dot"></span> COMPETITIVE FORTNITE · EST. 2026</div>
+      <div class="hero-art"><img src="banner.webp" alt="AGONYHQ purple and chrome team banner"></div>
+      <h1>Built for the <span class="outline">endgame.</span></h1>
+      <p class="hero-copy">One name. One standard. Welcome to AGONYHQ — a competitive Fortnite organization built around its players, leadership, and community.</p>
+      <div class="hero-actions"><a class="button" href="#roster">EXPLORE AGONY <span aria-hidden="true">↓</span></a><a class="button secondary" href="https://discord.gg/9tCTDyVk6c" target="_blank" rel="noopener noreferrer">JOIN THE COMMUNITY ↗</a></div>
+    </div></section>
+    <div class="ticker" aria-label="AGONYHQ motto"><div class="ticker-track"><span>AGONYHQ</span><span>✦</span><span>COMPETE WITH PURPOSE</span><span>✦</span><span>ONE TEAM · ONE MISSION</span><span>✦</span><span>AGONYHQ</span></div></div>
+    <section class="focus-section wrap" aria-label="What AGONYHQ stands for">
+      <div class="section-head reveal"><div><div class="kicker">The AGONY standard</div><h2 class="section-title">More than <span>a name.</span></h2></div><p class="section-desc">A team identity built around competition, the people who lead it, and the community that supports it.</p></div>
+      <div class="focus-grid">
+        <article class="focus-card reveal" data-number="01"><div class="focus-icon" aria-hidden="true">✦</div><h3>Compete with purpose</h3><p>Keep the focus on improvement, teamwork, and showing up ready to compete.</p></article>
+        <article class="focus-card reveal" data-number="02"><div class="focus-icon" aria-hidden="true">◇</div><h3>Lead from the front</h3><p>Recognize the founders and staff building the organization behind the scenes.</p></article>
+        <article class="focus-card reveal" data-number="03"><div class="focus-icon" aria-hidden="true">⌁</div><h3>Built by community</h3><p>Stay connected, follow announcements, and be part of the AGONYHQ journey.</p></article>
+      </div>
+    </section>
+    <section class="section wrap" id="roster"><div class="section-head reveal"><div><div class="kicker">The competitive side</div><h2 class="section-title">The <span>roster.</span></h2></div><p class="section-desc">The players representing AGONYHQ. Official player profiles and roster announcements will be shared here as they are ready.</p></div>
+      <div class="roster-panel reveal"><div class="roster-copy"><div class="kicker">Player announcements</div><h3>The next chapter starts here.</h3><p>Stay connected with AGONYHQ for roster updates, team news, and announcements.</p></div><div class="roster-side"><img class="roster-emblem" src="logo.webp" alt="AGONYHQ emblem"><div class="soon">ROSTER UPDATES COMING SOON</div></div></div>
+    </section>
+    <section class="section founders" id="founders"><div class="wrap"><div class="section-head reveal"><div><div class="kicker">The people behind the name</div><h2 class="section-title">Founding <span>leadership.</span></h2></div><p class="section-desc">Meet the founders behind AGONYHQ. This is the leadership at the heart of the organization.</p></div>
+      <div class="founder-grid">
+        <article class="founder-card reveal"><div class="card-top"><span class="card-index">FOUNDER / 01</span><span class="card-label">FOUNDING LEADERSHIP</span></div><div class="founder-main"><div class="avatar"><img src="logo.webp" alt="AGONYHQ logo"></div><div><div class="role">Founder</div><h3>Vyzno</h3></div></div><div class="founder-foot"><span>AGONYHQ</span><span>EST. 2026</span></div></article>
+        <article class="founder-card reveal"><div class="card-top"><span class="card-index">FOUNDER / 02</span><span class="card-label">FOUNDING LEADERSHIP</span></div><div class="founder-main"><div class="avatar"><img src="logo.webp" alt="AGONYHQ logo"></div><div><div class="role">Founder</div><h3>Alex</h3></div></div><div class="founder-foot"><span>AGONYHQ</span><span>EST. 2026</span></div></article>
+        <article class="founder-card reveal"><div class="card-top"><span class="card-index">FOUNDER / 03</span><span class="card-label">FOUNDING LEADERSHIP</span></div><div class="founder-main"><div class="avatar"><img src="logo.webp" alt="AGONYHQ logo"></div><div><div class="role">Founder</div><h3>Aqua</h3></div></div><div class="founder-foot"><span>AGONYHQ</span><span>EST. 2026</span></div></article>
+         <article class="founder-card reveal"><div class="card-top"><span class="card-index">Co-FOUNDER / 04</span><span class="card-label">FOUNDING LEADERSHIP</span></div><div class="founder-main"><div class="avatar"><img src="logo.webp" alt="AGONYHQ logo"></div><div><div class="role">Co-Founder</div><h3>pxlar</h3></div></div><div class="founder-foot"><span>AGONYHQ</span><span>EST. 2026</span></div></article>
+      </div>
+    </div></section>
+    <section class="section wrap" id="staff"><div class="section-head reveal"><div><div class="kicker">Behind the scenes</div><h2 class="section-title">Main <span>staff.</span></h2></div><p class="section-desc">The team supporting AGONYHQ behind the scenes.</p></div>
+      <div class="staff-grid">
+        <article class="staff-card reveal"><div class="staff-icon"><img src="logo.webp" alt=""></div><div class="role">Team manager</div><h3>𝚂𝚙𝚒𝚔𝚢𝚢</h3></article>
+        <article class="staff-card reveal"><div class="staff-icon"><img src="logo.webp" alt=""></div><div class="role">Team manager</div><h3>Apollo</h3></article>
+      </div><p class="staff-note reveal">AGONYHQ · Founders &amp; main staff</p>
+    </section>
+    <section class="wrap reveal" aria-label="Join AGONYHQ"><div class="join-panel"><div class="join-copy"><div class="kicker">Become part of the community</div><h2>Your place is in the lobby.</h2><p>Follow the journey, catch announcements, and connect with AGONYHQ.</p></div><a class="button" href="https://discord.gg/9tCTDyVk6c" target="_blank" rel="noopener noreferrer">JOIN AGONY DISCORD ↗</a></div></section>
+  </main>
+  <footer class="footer" id="community"><div class="wrap"><img class="footer-logo" src="logo.webp" alt="AGONYHQ emblem"><h2>AGONYHQ</h2><div class="footer-sub">Follow the organization</div>
+    <div class="socials">
+      <a class="social" href="https://discord.gg/9tCTDyVk6c" target="_blank" rel="noopener noreferrer" aria-label="Discord"><svg viewBox="0 0 24 24"><path d="M20 5.3A18 18 0 0 0 15.6 4l-.6 1.2a16 16 0 0 0-6 0L8.4 4A18 18 0 0 0 4 5.3 19 19 0 0 0 .7 18a18 18 0 0 0 5.5 2.8l1.1-1.8a11 11 0 0 1-1.8-.9l.4-.3a13 13 0 0 0 12.2 0l.4.3-1.8.9 1.1 1.8a18 18 0 0 0 5.5-2.8A19 19 0 0 0 20 5.3ZM8.3 15.3c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Zm7.4 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Z"/></svg></a>
+      <a class="social" href="https://www.youtube.com/@AgonyHQEsports" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12s0-3.9-.5-5.8ZM9.5 15.6V8.4L15.8 12Z"/></svg></a>
+      <a class="social" href="https://tiktok.com/@agonyesports2x" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.6 1.5V6.7A4.7 4.7 0 0 1 16.6 2Z"/></svg></a>
+      <a class="social" href="https://x.com/TeamAgony__/" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9Zm-1.3 19.5h2L6.5 3.2H4.3Z"/></svg></a>
+      <a class="social" href="https://www.twitch.tv/agonyhqesports" target="_blank" rel="noopener noreferrer" aria-label="Twitch"><svg viewBox="0 0 24 24"><path d="M6 0 1.7 4.3v15.4h5.2V24l4.3-4.3h3.4L22.3 12V0Zm14.6 11.1-3.4 3.4h-3.4l-3 3v-3H6.9V1.7h13.7Z"/><path d="M11.6 4.7h1.7v5.1h-1.7zm4.7 0H18v5.1h-1.7z"/></svg></a>
+    </div>
+    <div class="footer-bottom"><span>© 2026 AGONYHQ. MADE BY IXYI.</span><a href="#top">BACK TO TOP ↑</a></div>
+  </div></footer>
+  <a class="back-top" id="backTop" href="#top" aria-label="Back to top">↑</a>
+  <script>
+    const menuButton=document.getElementById('menuButton');
+    const mobileLinks=document.getElementById('mobileLinks');
+    menuButton.addEventListener('click',()=>{const open=mobileLinks.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.textContent=open?'CLOSE':'MENU'});
+    mobileLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{mobileLinks.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.textContent='MENU'}));
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+    const progress=document.getElementById('scrollProgress');
+    const backTop=document.getElementById('backTop');
+    const updateScrollUI=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;const amount=max>0?(window.scrollY/max)*100:0;progress.style.width=amount+'%';backTop.classList.toggle('show',window.scrollY>520)};
+    window.addEventListener('scroll',updateScrollUI,{passive:true});
+    updateScrollUI();
+  </script>
+</body>
+</html>
