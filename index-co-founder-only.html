@@ -1,0 +1,2334 @@
+<!DOCTYPE html>
+<!-- AGONYHQ WEBSITE - QUICK EDIT GUIDE
+- Colors and shared design settings: the :root variables at the top of the CSS.
+- Logo and banner images: logo.webp and banner.webp; keep both files beside this HTML file.
+- Navigation, founders, co-owners, staff, and social URLs: use the labeled HTML sections below.
+- Responsive layout: the @media rules near the bottom of the CSS.
+- Interactive behavior: the four setup functions near the bottom of this file. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta content="#090511" name="theme-color">
+    <meta content="AGONYHQ — competitive Fortnite esports. One name. One standard." name="description">
+    <meta content="AGONYHQ | Competitive Esports" property="og:title">
+    <meta content="Built for the endgame. One name. One standard. AGONYHQ." property="og:description">
+    <meta content="website" property="og:type">
+    <title>AGONYHQ — Built for the Endgame</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&amp;family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <style>
+      /* THEME SETTINGS: edit the :root variables below to change site colors and spacing. */
+      :root {
+        color-scheme: dark;
+        --bg: #08050f;
+        --bg-soft: #100a1a;
+        --panel: #151020;
+        --panel-raised: #1b1428;
+        --purple: #a66cff;
+        --purple-bright: #c49aff;
+        --purple-deep: #6f36c9;
+        --lilac: #e4d2ff;
+        --white: #fbf8ff;
+        --muted: #a89bb9;
+        --muted-2: #786b89;
+        --line: rgba(215, 190, 255, .15);
+        --line-strong: rgba(215, 190, 255, .28);
+        --max: 1220px;
+        --radius: 22px;
+        --ease: cubic-bezier(.2, .75, .25, 1);
+        --shadow: 0 28px 90px rgba(0, 0, 0, .45);
+      }
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 100px;
+      }
+      body {
+        margin: 0;
+        min-width: 320px;
+        overflow-x: hidden;
+        background: var(--bg);
+        color: var(--white);
+        font-family: "DM Sans", system-ui, sans-serif;
+        line-height: 1.6;
+      }
+      body::before {
+        position: fixed;
+        z-index: -2;
+        inset: 0;
+        content: "";
+        pointer-events: none;
+        background: radial-gradient(ellipse at 78% 1%, rgba(126, 63, 207, .21), transparent 34%),
+              radial-gradient(ellipse at 3% 39%, rgba(92, 42, 153, .13), transparent 31%),
+              linear-gradient(180deg, #0c0714 0%, #08050f 54%, #090510 100%);
+      }
+      body::after {
+        position: fixed;
+        z-index: -1;
+        inset: 0;
+        content: "";
+        pointer-events: none;
+        opacity: .16;
+        background-image: linear-gradient(rgba(210, 185, 255, .055) 1px, transparent 1px), linear-gradient(90deg, rgba(210, 185, 255, .055) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: linear-gradient(to bottom, black, transparent 78%);
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        color: inherit;
+        font: inherit;
+      }
+      img {
+        max-width: 100%;
+      }
+      ::selection {
+        color: #fff;
+        background: #7135c8;
+      }
+      :focus-visible {
+        outline: 2px solid var(--purple-bright);
+        outline-offset: 4px;
+      }
+      .skip-link {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        z-index: 200;
+        padding: 10px 14px;
+        transform: translateY(-160%);
+        border-radius: 8px;
+        background: var(--white);
+        color: var(--bg);
+        font-weight: 800;
+      }
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+      .wrap {
+        width: min(var(--max), calc(100% - 48px));
+        margin-inline: auto;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--purple-bright);
+        font-size: .68rem;
+        font-weight: 900;
+        letter-spacing: .25em;
+        line-height: 1.4;
+        text-transform: uppercase;
+      }
+      .eyebrow::before {
+        width: 22px;
+        height: 1px;
+        content: "";
+        background: currentColor;
+        opacity: .8;
+      }
+      .section {
+        position: relative;
+        padding-block: 112px;
+      }
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 34px;
+        margin-bottom: 38px;
+      }
+      .section-heading h2 {
+        margin: 10px 0 0;
+        font-family: "Barlow Condensed", Impact, sans-serif;
+        font-size: clamp(3rem, 6vw, 5.2rem);
+        font-weight: 900;
+        line-height: .88;
+        letter-spacing: -.015em;
+        text-transform: uppercase;
+      }
+      .section-heading h2 span {
+        color: var(--purple-bright);
+      }
+      .section-heading p {
+        max-width: 460px;
+        margin: 0;
+        color: var(--muted);
+        font-size: .92rem;
+        line-height: 1.85;
+      }
+      .gradient-text {
+        color: transparent;
+        background: linear-gradient(105deg, #fff 7%, #ddc5ff 47%, #9c68e8 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
+      /* Navigation */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid rgba(215, 190, 255, .11);
+        background: rgba(8, 5, 15, .78);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      .nav {
+        min-height: 82px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        flex: 0 0 auto;
+      }
+      .brand-mark {
+        position: relative;
+        display: grid;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        overflow: hidden;
+        border: 1px solid rgba(211, 180, 255, .3);
+        border-radius: 13px;
+        background: linear-gradient(145deg, rgba(177, 126, 255, .22), rgba(69, 35, 105, .2));
+        box-shadow: 0 0 28px rgba(155, 95, 239, .18), inset 0 0 20px rgba(211, 181, 255, .08);
+      }
+      .brand-mark img {
+        width: 36px;
+        height: 36px;
+        object-fit: contain;
+        filter: drop-shadow(0 0 8px rgba(180, 130, 255, .5));
+      }
+      .brand-mark .fallback {
+        display: none;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1.2rem;
+        font-weight: 900;
+        letter-spacing: -.06em;
+      }
+      .brand-mark.image-missing img {
+        display: none;
+      }
+      .brand-mark.image-missing .fallback {
+        display: block;
+      }
+      .brand-name {
+        font-size: .92rem;
+        font-weight: 900;
+        letter-spacing: .22em;
+      }
+      .brand-name small {
+        display: block;
+        margin-top: -2px;
+        color: var(--muted-2);
+        font-size: .52rem;
+        font-weight: 800;
+        letter-spacing: .25em;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: clamp(18px, 2.7vw, 34px);
+        color: #c9bdd8;
+        font-size: .79rem;
+        font-weight: 700;
+      }
+      .nav-links a:not(.nav-cta) {
+        transition: color .2s ease;
+      }
+      .nav-links a:not(.nav-cta):hover, .nav-links a[aria-current="location"] {
+        color: #fff;
+      }
+      .nav-links a[aria-current="location"]::after {
+        width: 100%;
+      }
+      .nav-links a:not(.nav-cta) {
+        position: relative;
+      }
+      .nav-links a:not(.nav-cta)::after {
+        position: absolute;
+        right: 0;
+        bottom: -8px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        content: "";
+        background: var(--purple-bright);
+        transition: width .2s var(--ease);
+      }
+      .nav-links a:not(.nav-cta):hover::after {
+        width: 100%;
+      }
+      .nav-cta, .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 13px 20px;
+        border: 1px solid rgba(255, 255, 255, .2);
+        border-radius: 10px;
+        background: linear-gradient(115deg, #b27aff, #7135c8);
+        box-shadow: 0 10px 30px rgba(119, 61, 201, .25);
+        color: #fff;
+        font-size: .76rem;
+        font-weight: 900;
+        letter-spacing: .08em;
+        transition: transform .22s var(--ease), filter .22s, box-shadow .22s;
+      }
+      .nav-cta:hover, .button:hover {
+        transform: translateY(-3px);
+        filter: brightness(1.1);
+        box-shadow: 0 16px 36px rgba(119, 61, 201, .38);
+      }
+      .button.secondary {
+        border-color: var(--line-strong);
+        background: rgba(255, 255, 255, .035);
+        box-shadow: none;
+        color: #eee5ff;
+      }
+      .button.secondary:hover {
+        border-color: rgba(205, 173, 255, .55);
+        background: rgba(165, 108, 255, .1);
+      }
+      .menu-toggle {
+        display: none;
+        width: 46px;
+        height: 44px;
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        background: rgba(255,255,255,.035);
+        cursor: pointer;
+      }
+      .menu-toggle span {
+        display: block;
+        width: 18px;
+        height: 2px;
+        margin: 4px auto;
+        border-radius: 2px;
+        background: #fff;
+        transition: transform .2s, opacity .2s;
+      }
+      .menu-toggle[aria-expanded="true"] span:first-child {
+        transform: translateY(6px) rotate(45deg);
+      }
+      .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+        opacity: 0;
+      }
+      .menu-toggle[aria-expanded="true"] span:last-child {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+      .mobile-nav {
+        display: none;
+        padding: 0 24px 20px;
+      }
+      .mobile-nav a {
+        display: block;
+        padding: 12px 4px;
+        border-top: 1px solid var(--line);
+        color: #ddd2ec;
+        font-size: .9rem;
+        font-weight: 700;
+      }
+      .mobile-nav .mobile-join {
+        margin-top: 10px;
+        padding-inline: 15px;
+        border: 0;
+        border-radius: 9px;
+        background: linear-gradient(115deg, #b27aff, #7135c8);
+        text-align: center;
+      }
+      /* Hero */
+      .hero {
+        position: relative;
+        isolation: isolate;
+        padding: 76px 0 78px;
+        overflow: hidden;
+      }
+      .hero::before {
+        position: absolute;
+        z-index: -1;
+        top: -300px;
+        left: 50%;
+        width: 850px;
+        height: 850px;
+        border: 1px solid rgba(194, 151, 255, .09);
+        border-radius: 50%;
+        content: "";
+        transform: translateX(-50%);
+        box-shadow: 0 0 0 55px rgba(194,151,255,.018), 0 0 0 110px rgba(194,151,255,.014), 0 0 0 165px rgba(194,151,255,.01);
+        pointer-events: none;
+      }
+      .hero-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.04fr) minmax(380px, .96fr);
+        align-items: center;
+        gap: 44px;
+      }
+      .hero-copy-block {
+        position: relative;
+        z-index: 2;
+        padding-block: 26px;
+      }
+      .status-line {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 22px;
+        color: #cbb1f0;
+        font-size: .65rem;
+        font-weight: 900;
+        letter-spacing: .2em;
+        text-transform: uppercase;
+      }
+      .live-dot {
+        width: 8px;
+        height: 8px;
+        flex: 0 0 8px;
+        border-radius: 50%;
+        background: #bb91ff;
+        box-shadow: 0 0 0 5px rgba(187,145,255,.1), 0 0 16px #b58aff;
+      }
+      .hero h1 {
+        max-width: 750px;
+        margin: 0;
+        font-family: "Barlow Condensed", Impact, sans-serif;
+        font-size: clamp(5.2rem, 10.5vw, 9.7rem);
+        font-weight: 900;
+        line-height: .78;
+        letter-spacing: -.035em;
+        text-transform: uppercase;
+      }
+      .hero h1 .line-two {
+        display: block;
+        margin-top: 12px;
+        color: transparent;
+        -webkit-text-stroke: 1px rgba(222, 200, 255, .78);
+        text-shadow: 0 0 38px rgba(156, 102, 232, .12);
+      }
+      .hero-description {
+        max-width: 510px;
+        margin: 27px 0 28px;
+        color: #b8acc9;
+        font-size: .98rem;
+        line-height: 1.9;
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .hero-note {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        margin-top: 43px;
+        color: var(--muted-2);
+        font-size: .65rem;
+        font-weight: 800;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+      }
+      .hero-note::before {
+        width: 44px;
+        height: 1px;
+        content: "";
+        background: linear-gradient(90deg, var(--purple), transparent);
+      }
+      .hero-visual {
+        position: relative;
+        min-width: 0;
+      }
+      .visual-frame {
+        position: relative;
+        isolation: isolate;
+        padding: 12px;
+        overflow: hidden;
+        border: 1px solid rgba(220, 193, 255, .32);
+        border-radius: 25px;
+        background: linear-gradient(145deg, rgba(182, 137, 255, .18), rgba(255,255,255,.025) 38%, rgba(83, 47, 127, .18));
+        box-shadow: 0 35px 90px rgba(0,0,0,.48), 0 0 70px rgba(130,71,206,.17);
+        transform: perspective(1100px) rotateY(-5deg) rotateX(2deg);
+      }
+      .visual-frame::before {
+        position: absolute;
+        z-index: 2;
+        inset: 12px;
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 16px;
+        content: "";
+        pointer-events: none;
+      }
+      .visual-frame::after {
+        position: absolute;
+        z-index: 1;
+        inset: 12px;
+        border-radius: 16px;
+        content: "";
+        pointer-events: none;
+        background: linear-gradient(180deg, rgba(8,5,15,.02) 45%, rgba(8,5,15,.65));
+      }
+      /* Intro video displayed above the team banner. */
+      .hero-intro-video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        margin-bottom: 12px;
+        border-radius: 16px;
+        object-fit: cover;
+        background: #0d0815;
+      }
+
+      .hero-banner {
+        display: block;
+        width: 100%;
+        aspect-ratio: 3 / 1;
+        border-radius: 16px;
+        object-fit: contain;
+        background: radial-gradient(circle at 50% 40%, #513078, #170f24 65%, #0d0815);
+      }
+      .visual-fallback {
+        display: none;
+        min-height: 180px;
+        aspect-ratio: 3 / 1;
+        place-items: center;
+        border-radius: 16px;
+        background: radial-gradient(circle at 50% 40%, #513078, #170f24 65%, #0d0815);
+      }
+      .visual-fallback strong {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: clamp(4rem, 10vw, 7rem);
+        font-weight: 900;
+        letter-spacing: .04em;
+        text-shadow: 0 0 45px rgba(173,119,255,.7);
+      }
+      .visual-frame.banner-missing .hero-banner {
+        display: none;
+      }
+      .visual-frame.banner-missing .visual-fallback {
+        display: grid;
+      }
+      .visual-caption {
+        position: absolute;
+        z-index: 3;
+        right: 28px;
+        bottom: 25px;
+        left: 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 16px;
+      }
+      .visual-caption span {
+        color: #d5c2f0;
+        font-size: .56rem;
+        font-weight: 900;
+        letter-spacing: .19em;
+        text-transform: uppercase;
+      }
+      .visual-caption strong {
+        display: block;
+        margin-top: 3px;
+        color: #fff;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1.9rem;
+        line-height: 1;
+        letter-spacing: .05em;
+        text-transform: uppercase;
+      }
+      .visual-id {
+        padding: 7px 10px;
+        border: 1px solid rgba(255,255,255,.25);
+        border-radius: 6px;
+        background: rgba(10,6,17,.45);
+        backdrop-filter: blur(8px);
+      }
+      .visual-orbit {
+        position: absolute;
+        z-index: -1;
+        right: -27px;
+        bottom: -33px;
+        width: 160px;
+        height: 160px;
+        border: 1px solid rgba(189,145,255,.28);
+        border-radius: 50%;
+        box-shadow: 0 0 0 22px rgba(189,145,255,.025), 0 0 0 44px rgba(189,145,255,.018);
+      }
+      .hero-scroll {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        margin-top: 30px;
+        color: #8e809f;
+        font-size: .6rem;
+        font-weight: 900;
+        letter-spacing: .2em;
+        text-transform: uppercase;
+      }
+      .hero-scroll svg {
+        width: 14px;
+        height: 14px;
+        color: var(--purple-bright);
+      }
+      /* Ticker */
+      .ticker {
+        overflow: hidden;
+        border-block: 1px solid var(--line);
+        background: rgba(255,255,255,.02);
+      }
+      .ticker-track {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        min-width: max-content;
+        padding: 15px 20px;
+        color: #c3a8e8;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1rem;
+        font-weight: 800;
+        letter-spacing: .22em;
+        white-space: nowrap;
+      }
+      .ticker-track .spark {
+        color: #70538f;
+        font-size: .75rem;
+      }
+      /* Roster */
+      .roster-panel {
+        position: relative;
+        display: block;
+        min-height: 290px;
+        padding: clamp(28px, 5vw, 55px);
+        overflow: hidden;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius);
+        background: radial-gradient(ellipse at 92% 0%, rgba(160, 102, 244, .2), transparent 40%), linear-gradient(120deg, rgba(40, 25, 60, .86), rgba(14, 9, 22, .96) 70%);
+        box-shadow: var(--shadow);
+      }
+      .roster-panel-top {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1.15fr .85fr;
+        align-items: center;
+        gap: 30px;
+      }
+      .roster-player-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+      .roster-player-card {
+        position: relative;
+        min-width: 0;
+        min-height: 158px;
+        padding: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(197, 164, 255, .2);
+        border-radius: 15px;
+        background: linear-gradient(145deg, rgba(39, 25, 59, .88), rgba(10, 7, 17, .88));
+        transition: transform .22s var(--ease), border-color .22s, box-shadow .22s;
+      }
+      .roster-player-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(196, 154, 255, .62);
+        box-shadow: 0 18px 38px rgba(0, 0, 0, .28), 0 0 28px rgba(136, 75, 211, .13);
+      }
+      /* EVO PRO ROSTER FEATURE CARD */
+      .roster-player-card.evo-card {
+        min-height: 0;
+        padding: 0;
+        background: linear-gradient(145deg, rgba(39, 25, 59, .96), rgba(10, 7, 17, .98));
+      }
+      .evo-photo-wrap {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        background: #100a1a;
+      }
+      .evo-player-photo {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 38%;
+        transition: transform .45s var(--ease);
+      }
+      .evo-card:hover .evo-player-photo {
+        transform: scale(1.045);
+      }
+      .evo-photo-wrap::after {
+        position: absolute;
+        inset: 45% 0 0;
+        content: "";
+        pointer-events: none;
+        background: linear-gradient(180deg, transparent, rgba(8, 5, 15, .42));
+      }
+      .evo-card .roster-player-number {
+        position: absolute;
+        z-index: 1;
+        top: 13px;
+        left: 13px;
+        padding: 6px 10px;
+        border: 1px solid rgba(220, 193, 255, .38);
+        border-radius: 6px;
+        background: rgba(12, 7, 20, .82);
+        color: #e4d2ff;
+        backdrop-filter: blur(8px);
+      }
+      .evo-player-details {
+        padding: 17px 18px 19px;
+      }
+      .evo-player-details h4 {
+        margin: 0;
+        color: var(--white);
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1.7rem;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+      }
+      .evo-player-details p {
+        margin: 8px 0 0;
+        color: #bd94f1;
+        font-size: .62rem;
+        font-weight: 900;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+      }
+      .evo-story-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin-top: 16px;
+        padding-top: 11px;
+        border-top: 1px solid rgba(197, 164, 255, .18);
+        color: #d8bcff;
+        font-size: .58rem;
+        font-weight: 900;
+        letter-spacing: .15em;
+        transition: color .2s ease, gap .2s ease;
+      }
+      .evo-card:hover .evo-story-link,
+      .evo-card:focus-visible .evo-story-link {
+        gap: 12px;
+        color: #fff;
+      }
+      .roster-player-number {
+        display: inline-block;
+        color: #a98bcf;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: .8rem;
+        font-weight: 800;
+        letter-spacing: .16em;
+      }
+      .roster-player-icon {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        margin: 14px 0 12px;
+        place-items: center;
+        border: 1px solid rgba(197, 164, 255, .28);
+        border-radius: 12px;
+        background: rgba(166, 108, 255, .1);
+        color: #e2d0ff;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1.4rem;
+        font-weight: 900;
+      }
+      .roster-player-card h4 {
+        margin: 0;
+        color: var(--white);
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1.35rem;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+      }
+      .roster-player-card p {
+        margin: 7px 0 0;
+        color: var(--muted-2);
+        font-size: .68rem;
+        line-height: 1.55;
+      }
+      .roster-panel::before {
+        position: absolute;
+        right: 11%;
+        bottom: -210px;
+        width: 380px;
+        height: 380px;
+        border: 1px solid rgba(197,157,255,.13);
+        border-radius: 50%;
+        content: "";
+        box-shadow: 0 0 0 35px rgba(197,157,255,.025), 0 0 0 70px rgba(197,157,255,.018);
+      }
+      .roster-copy, .roster-emblem-wrap {
+        position: relative;
+        z-index: 1;
+      }
+      .roster-copy h3 {
+        margin: 10px 0 12px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: clamp(2.3rem, 4vw, 3.6rem);
+        font-weight: 800;
+        line-height: .95;
+        text-transform: uppercase;
+      }
+      .roster-copy p {
+        max-width: 500px;
+        margin: 0;
+        color: var(--muted);
+        font-size: .9rem;
+        line-height: 1.85;
+      }
+      .roster-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-top: 24px;
+        padding: 8px 11px;
+        border: 1px solid rgba(185,143,244,.25);
+        border-radius: 7px;
+        background: rgba(169,111,255,.08);
+        color: #d0b4f7;
+        font-size: .58rem;
+        font-weight: 900;
+        letter-spacing: .15em;
+        text-transform: uppercase;
+      }
+      .roster-status::before {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        content: "";
+        background: var(--purple-bright);
+        box-shadow: 0 0 10px var(--purple-bright);
+      }
+      .roster-emblem-wrap {
+        display: grid;
+        min-height: 180px;
+        place-items: center;
+        border-left: 1px solid var(--line);
+      }
+      .roster-emblem {
+        width: 150px;
+        height: 150px;
+        object-fit: contain;
+        filter: drop-shadow(0 0 34px rgba(164,106,255,.55));
+      }
+      .roster-emblem-wrap.image-missing .roster-emblem {
+        display: none;
+      }
+      /* Leadership */
+      .leadership-section {
+        background: linear-gradient(180deg, transparent, rgba(84,48,130,.075), transparent);
+      }
+      .founder-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0,1fr));
+        gap: 16px;
+      }
+      .leader-card {
+        position: relative;
+        min-width: 0;
+        min-height: 285px;
+        padding: 23px;
+        overflow: hidden;
+        border: 1px solid rgba(197,164,255,.21);
+        border-radius: 17px;
+        background: linear-gradient(145deg, rgba(38,25,57,.95), rgba(15,10,23,.98) 72%);
+        transition: transform .25s var(--ease), border-color .25s, box-shadow .25s;
+      }
+      .leader-card::before {
+        position: absolute;
+        right: -90px;
+        bottom: -125px;
+        width: 230px;
+        height: 230px;
+        border: 1px solid rgba(196,154,255,.13);
+        border-radius: 50%;
+        content: "";
+        box-shadow: 0 0 0 25px rgba(196,154,255,.025), 0 0 0 50px rgba(196,154,255,.018);
+        pointer-events: none;
+      }
+      .leader-card:hover {
+        transform: translateY(-7px);
+        border-color: rgba(196,150,255,.62);
+        box-shadow: 0 25px 55px rgba(0,0,0,.32), 0 0 34px rgba(136,75,211,.13);
+      }
+      .card-meta {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      .card-index {
+        color: #9b86b5;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: .82rem;
+        font-weight: 800;
+        letter-spacing: .13em;
+      }
+      .card-tag {
+        padding: 5px 8px;
+        border: 1px solid rgba(195,157,255,.22);
+        border-radius: 99px;
+        color: #c8a8f4;
+        font-size: .48rem;
+        font-weight: 900;
+        letter-spacing: .12em;
+        white-space: nowrap;
+      }
+      .leader-main {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin: 40px 0 34px;
+      }
+      .avatar {
+        display: grid;
+        width: 78px;
+        height: 78px;
+        flex: 0 0 78px;
+        place-items: center;
+        overflow: hidden;
+        border: 1px solid rgba(214,185,255,.3);
+        border-radius: 18px;
+        background: radial-gradient(circle at 50% 30%, rgba(168,109,255,.25), rgba(255,255,255,.025));
+        box-shadow: inset 0 0 25px rgba(173,124,255,.08), 0 0 28px rgba(141,84,222,.12);
+      }
+      .avatar img {
+        width: 65px;
+        height: 65px;
+        object-fit: contain;
+        filter: drop-shadow(0 0 12px rgba(169,112,255,.48));
+      }
+      .avatar .avatar-fallback {
+        display: none;
+        color: #dfc9ff;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 2rem;
+        font-weight: 900;
+      }
+      .avatar.image-missing img {
+        display: none;
+      }
+      .avatar.image-missing .avatar-fallback {
+        display: block;
+      }
+      .role {
+        color: #bd94f1;
+        font-size: .62rem;
+        font-weight: 900;
+        letter-spacing: .2em;
+        text-transform: uppercase;
+      }
+      .leader-card h3 {
+        margin: 4px 0 0;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 2.45rem;
+        font-weight: 800;
+        line-height: .95;
+        letter-spacing: .015em;
+        text-transform: uppercase;
+        overflow-wrap: anywhere;
+      }
+      .leader-foot {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(197,164,255,.14);
+        color: #857494;
+        font-size: .54rem;
+        font-weight: 900;
+        letter-spacing: .17em;
+      }
+      .co-owner-area {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+        align-items: center;
+        gap: 28px;
+        margin-top: 36px;
+        padding: clamp(25px, 4vw, 38px);
+        overflow: hidden;
+        border: 1px solid rgba(190,145,255,.37);
+        border-radius: 20px;
+        background: radial-gradient(ellipse at 5% 0%, rgba(140,82,211,.18), transparent 45%), linear-gradient(110deg, rgba(35,22,54,.98), rgba(15,10,24,.98) 75%);
+        box-shadow: 0 20px 60px rgba(0,0,0,.22);
+      }
+      .co-owner-area::after {
+        position: absolute;
+        top: -155px;
+        right: -90px;
+        width: 270px;
+        height: 270px;
+        border: 1px solid rgba(196,154,255,.16);
+        border-radius: 50%;
+        content: "";
+        box-shadow: 0 0 0 28px rgba(196,154,255,.025), 0 0 0 56px rgba(196,154,255,.018);
+        pointer-events: none;
+      }
+      .co-owner-intro, .co-owner-list {
+        position: relative;
+        z-index: 1;
+      }
+      .co-owner-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        min-width: 0;
+      }
+      .co-owner-list.single {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .co-owner-list.single .co-owner-card {
+        max-width: 470px;
+      }
+      .co-owner-card-placeholder {
+        border-style: dashed;
+        border-color: rgba(197,164,255,.38);
+        background: linear-gradient(145deg, rgba(166,108,255,.09), rgba(8,5,15,.52));
+      }
+      .co-owner-card-placeholder h4 {
+        font-size: clamp(1.45rem, 2vw, 1.9rem);
+      }
+      .co-owner-card-placeholder .role {
+        color: #d5baff;
+      }
+      .co-owner-intro h3 {
+        margin: 7px 0 9px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: clamp(2.3rem, 4vw, 3.3rem);
+        font-weight: 900;
+        line-height: .9;
+        text-transform: uppercase;
+      }
+      .co-owner-intro p {
+        max-width: 470px;
+        margin: 0;
+        color: var(--muted);
+        font-size: .87rem;
+        line-height: 1.8;
+      }
+      .co-owner-card {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 19px;
+        border: 1px solid rgba(197,164,255,.27);
+        border-radius: 15px;
+        background: rgba(8,5,15,.52);
+        box-shadow: inset 0 0 26px rgba(166,108,255,.045);
+      }
+      .co-owner-card .avatar {
+        width: 86px;
+        height: 86px;
+        flex-basis: 86px;
+      }
+      .co-owner-card .avatar img {
+        width: 72px;
+        height: 72px;
+      }
+      .co-owner-card h4 {
+        margin: 5px 0 0;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 2.5rem;
+        font-weight: 800;
+        line-height: .95;
+        text-transform: uppercase;
+      }
+      .co-owner-card .card-index {
+        display: block;
+        margin-top: 8px;
+        font-size: .58rem;
+      }
+      /* Staff */
+      .staff-section {
+        padding-top: 90px;
+      }
+      .staff-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0,1fr));
+        gap: 16px;
+      }
+      .staff-card {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 17px;
+        min-height: 132px;
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: linear-gradient(145deg, rgba(33,23,49,.95), rgba(16,11,24,.96));
+        transition: transform .22s var(--ease), border-color .22s, background .22s;
+      }
+      .staff-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(189,145,255,.55);
+        background: linear-gradient(145deg, rgba(46,30,69,.98), rgba(16,11,24,.96));
+      }
+      .staff-icon {
+        display: grid;
+        width: 58px;
+        height: 58px;
+        flex: 0 0 58px;
+        place-items: center;
+        border: 1px solid rgba(194,160,255,.22);
+        border-radius: 15px;
+        background: rgba(159,105,239,.11);
+      }
+      .staff-icon img {
+        width: 45px;
+        height: 45px;
+        object-fit: contain;
+      }
+      .staff-icon .staff-fallback {
+        display: none;
+        color: #dfc9ff;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1.5rem;
+        font-weight: 900;
+      }
+      .staff-icon.image-missing img {
+        display: none;
+      }
+      .staff-icon.image-missing .staff-fallback {
+        display: block;
+      }
+      .staff-card .role {
+        font-size: .57rem;
+      }
+      .staff-card h3 {
+        margin: 4px 0 0;
+        font-size: 1.08rem;
+        font-weight: 800;
+        letter-spacing: .01em;
+      }
+      .staff-card.ceo {
+        border-color: rgba(192,147,255,.42);
+        background: radial-gradient(ellipse at 100% 0%, rgba(162,103,255,.17), transparent 55%), linear-gradient(145deg, rgba(43,28,65,.98), rgba(16,11,24,.98));
+      }
+      .ceo-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 8px;
+        padding: 4px 7px;
+        border: 1px solid rgba(198,158,255,.28);
+        border-radius: 5px;
+        color: #d5baff;
+        font-size: .48rem;
+        font-weight: 900;
+        letter-spacing: .14em;
+      }
+      .staff-note {
+        margin: 20px 0 0;
+        color: var(--muted-2);
+        font-size: .7rem;
+        letter-spacing: .06em;
+      }
+      /* Principles + CTA */
+      .principles {
+        padding-top: 25px;
+      }
+      .principle-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .principle {
+        padding: 22px 24px;
+        border-top: 1px solid var(--line-strong);
+        background: linear-gradient(180deg, rgba(255,255,255,.025), transparent);
+      }
+      .principle span {
+        color: #8d70af;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: .95rem;
+        font-weight: 800;
+        letter-spacing: .15em;
+      }
+      .principle h3 {
+        margin: 8px 0 5px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1.8rem;
+        font-weight: 800;
+        line-height: 1;
+        text-transform: uppercase;
+      }
+      .principle p {
+        margin: 0;
+        color: var(--muted);
+        font-size: .78rem;
+        line-height: 1.7;
+      }
+      .join-section {
+        padding-top: 45px;
+        padding-bottom: 100px;
+      }
+      .join-panel {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 35px;
+        padding: clamp(30px, 5vw, 58px);
+        overflow: hidden;
+        border: 1px solid rgba(203,169,255,.31);
+        border-radius: 23px;
+        background: radial-gradient(ellipse at 85% 0%, rgba(162,103,255,.25), transparent 45%), linear-gradient(110deg, #211333, #100a1b 68%);
+        box-shadow: var(--shadow);
+      }
+      .join-panel::after {
+        position: absolute;
+        top: -190px;
+        right: 21%;
+        width: 300px;
+        height: 300px;
+        border: 1px solid rgba(220,195,255,.15);
+        border-radius: 50%;
+        content: "";
+        box-shadow: 0 0 0 30px rgba(220,195,255,.025), 0 0 0 60px rgba(220,195,255,.02);
+      }
+      .join-copy, .join-panel .button {
+        position: relative;
+        z-index: 1;
+      }
+      .join-copy h2 {
+        margin: 9px 0 8px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: clamp(2.8rem, 5vw, 4.6rem);
+        font-weight: 900;
+        line-height: .88;
+        text-transform: uppercase;
+      }
+      .join-copy p {
+        max-width: 510px;
+        margin: 0;
+        color: #b7a9c9;
+        font-size: .88rem;
+      }
+      /* Footer */
+      .footer {
+        padding: 60px 0 25px;
+        border-top: 1px solid var(--line);
+        background: rgba(5,3,9,.62);
+        text-align: center;
+      }
+      .footer-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .footer-logo {
+        width: 52px;
+        height: 52px;
+        object-fit: contain;
+        filter: drop-shadow(0 0 17px rgba(157,98,255,.45));
+      }
+      .footer-brand-name {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 2rem;
+        font-weight: 900;
+        letter-spacing: .16em;
+      }
+      .footer-sub {
+        margin-top: 6px;
+        color: #a985d5;
+        font-size: .59rem;
+        font-weight: 900;
+        letter-spacing: .27em;
+        text-transform: uppercase;
+      }
+      .socials {
+        display: flex;
+        justify-content: center;
+        gap: 11px;
+        margin: 26px 0 36px;
+      }
+      .social {
+        display: grid;
+        width: 45px;
+        height: 45px;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: rgba(255,255,255,.025);
+        color: #d8c9e9;
+        transition: transform .2s, border-color .2s, background .2s, color .2s;
+      }
+      .social:hover {
+        transform: translateY(-4px);
+        border-color: var(--purple);
+        background: rgba(155,99,239,.15);
+        color: #fff;
+      }
+      .social svg {
+        width: 18px;
+        height: 18px;
+        fill: currentColor;
+      }
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(210,185,255,.1);
+        color: #766b82;
+        font-size: .66rem;
+      }
+      .footer-bottom a {
+        transition: color .2s;
+      }
+      .footer-bottom a:hover {
+        color: #c5a6ed;
+      }
+      /* Clickable founder and co-owner profiles */
+      .profile-trigger {
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .profile-trigger:focus-visible {
+        outline: 2px solid var(--purple-bright);
+        outline-offset: 4px;
+      }
+      .profile-open-hint {
+        color: #c7a6f5;
+        font-size: .5rem;
+        font-weight: 900;
+        letter-spacing: .13em;
+        white-space: nowrap;
+      }
+      .co-owner-card .profile-open-hint {
+        display: inline-block;
+        margin-top: 9px;
+      }
+      .profile-dialog {
+        width: min(650px, calc(100% - 28px));
+        max-width: 650px;
+        max-height: min(88vh, 760px);
+        padding: 0;
+        overflow: auto;
+        border: 1px solid rgba(203, 169, 255, .4);
+        border-radius: 22px;
+        background: linear-gradient(145deg, #211532, #0d0815 78%);
+        color: var(--white);
+        box-shadow: 0 30px 100px rgba(0, 0, 0, .7), 0 0 55px rgba(139, 80, 215, .2);
+      }
+      .profile-dialog::backdrop {
+        background: rgba(4, 2, 8, .82);
+        backdrop-filter: blur(8px);
+      }
+      .profile-dialog-inner {
+        padding: clamp(25px, 5vw, 42px);
+      }
+      .profile-dialog-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 24px;
+      }
+      .profile-dialog-kicker {
+        color: var(--purple-bright);
+        font-size: .65rem;
+        font-weight: 900;
+        letter-spacing: .2em;
+        text-transform: uppercase;
+      }
+      .profile-dialog-close {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        place-items: center;
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, .04);
+        color: white;
+        font-size: 1.35rem;
+        cursor: pointer;
+      }
+      .profile-dialog-close:hover {
+        border-color: var(--purple-bright);
+        background: rgba(166, 108, 255, .13);
+      }
+      .profile-dialog h2 {
+        margin: 0;
+        font-family: "Barlow Condensed", Impact, sans-serif;
+        font-size: clamp(3rem, 9vw, 4.8rem);
+        font-weight: 900;
+        line-height: .92;
+        text-transform: uppercase;
+      }
+      .profile-dialog-role {
+        display: inline-flex;
+        margin-top: 12px;
+        padding: 6px 10px;
+        border: 1px solid rgba(195, 157, 255, .25);
+        border-radius: 6px;
+        background: rgba(166, 108, 255, .09);
+        color: #d4baff;
+        font-size: .62rem;
+        font-weight: 900;
+        letter-spacing: .15em;
+        text-transform: uppercase;
+      }
+      .profile-story-block {
+        margin-top: 27px;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+      }
+      .profile-story-block h3 {
+        margin: 0 0 9px;
+        color: #e3d1ff;
+        font-family: "Barlow Condensed", Impact, sans-serif;
+        font-size: 1.55rem;
+        font-weight: 800;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+      }
+      .profile-story-block p {
+        margin: 0;
+        color: #b8acc9;
+        font-size: .9rem;
+        line-height: 1.85;
+      }
+      .profile-dialog-note {
+        margin: 25px 0 0;
+        color: #847593;
+        font-size: .68rem;
+        line-height: 1.7;
+      }
+
+      /* Motion */
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity .7s var(--ease), transform .7s var(--ease);
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+      .hero-copy-block > * {
+        animation: rise-in .75s var(--ease) both;
+      }
+      .hero-copy-block > *:nth-child(2) {
+        animation-delay: .08s;
+      }
+      .hero-copy-block > *:nth-child(3) {
+        animation-delay: .16s;
+      }
+      .hero-copy-block > *:nth-child(4) {
+        animation-delay: .23s;
+      }
+      .hero-visual {
+        animation: rise-in .9s .12s var(--ease) both;
+      }
+      @keyframes rise-in {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @media (max-width: 1050px) {
+        .nav-links {
+          gap: 18px;
+        }
+        .hero-layout {
+          grid-template-columns: minmax(0,1fr) minmax(320px,.85fr);
+          gap: 25px;
+        }
+        .hero h1 {
+          font-size: clamp(5rem, 10vw, 8rem);
+        }
+        .founder-grid {
+          grid-template-columns: repeat(2, minmax(0,1fr));
+        }
+      }
+      @media (max-width: 820px) {
+        .wrap {
+          width: min(var(--max), calc(100% - 38px));
+        }
+        .nav {
+          min-height: 74px;
+        }
+        .nav-links {
+          display: none;
+        }
+        .menu-toggle {
+          display: block;
+        }
+        .mobile-nav.open {
+          display: block;
+        }
+        .hero {
+          padding-top: 58px;
+        }
+        .hero-layout {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+        .hero-copy-block {
+          padding-block: 0;
+          text-align: center;
+        }
+        .status-line, .hero-actions {
+          justify-content: center;
+        }
+        .hero h1 {
+          margin-inline: auto;
+          font-size: clamp(5rem, 16vw, 8.5rem);
+        }
+        .hero-description {
+          margin-inline: auto;
+        }
+        .hero-note {
+          justify-content: center;
+          margin-top: 26px;
+        }
+        .hero-visual {
+          width: min(100%, 610px);
+          margin-inline: auto;
+        }
+        .visual-frame {
+          transform: none;
+        }
+        .hero-banner, .visual-fallback {
+          aspect-ratio: 3 / 1;
+        }
+        .roster-panel-top {
+          grid-template-columns: 1fr;
+        }
+        .roster-player-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .roster-emblem-wrap {
+          min-height: 140px;
+          border-top: 1px solid var(--line);
+          border-left: 0;
+        }
+        .roster-emblem {
+          width: 116px;
+          height: 116px;
+        }
+        .section-heading {
+          display: block;
+        }
+        .section-heading p {
+          margin-top: 18px;
+        }
+        .co-owner-area {
+          grid-template-columns: 1fr;
+        }
+        .co-owner-card {
+          max-width: 470px;
+        }
+        .staff-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .join-panel {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+      @media (max-width: 560px) {
+        .wrap {
+          width: min(var(--max), calc(100% - 30px));
+        }
+        .section {
+          padding-block: 78px;
+        }
+        .brand-name {
+          font-size: .82rem;
+        }
+        .brand-mark {
+          width: 40px;
+          height: 40px;
+        }
+        .hero {
+          padding: 42px 0 62px;
+        }
+        .hero h1 {
+          font-size: clamp(4.1rem, 18vw, 6.3rem);
+        }
+        .hero-description {
+          font-size: .88rem;
+        }
+        .hero-actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .hero-actions .button {
+          width: 100%;
+        }
+        .hero-banner, .visual-fallback {
+          aspect-ratio: 3 / 1;
+        }
+        .visual-caption {
+          right: 20px;
+          bottom: 20px;
+          left: 20px;
+        }
+        .visual-caption strong {
+          font-size: 1.55rem;
+        }
+        .ticker-track {
+          justify-content: flex-start;
+          gap: 20px;
+          font-size: .86rem;
+        }
+        .section-heading h2 {
+          font-size: 3.25rem;
+        }
+        .roster-panel {
+          padding: 25px 22px;
+        }
+        .roster-player-grid {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .roster-player-card {
+          min-height: 140px;
+        }
+        .roster-copy h3 {
+          font-size: 2.55rem;
+        }
+        .founder-grid {
+          grid-template-columns: 1fr;
+        }
+        .leader-card {
+          min-height: 225px;
+          padding: 21px;
+        }
+        .leader-main {
+          margin: 30px 0 25px;
+        }
+        .leader-card h3 {
+          font-size: 2.35rem;
+        }
+        .co-owner-area {
+          padding: 24px 20px;
+        }
+        .co-owner-list {
+          grid-template-columns: 1fr;
+        }
+        .co-owner-card {
+          gap: 14px;
+          padding: 14px;
+        }
+        .co-owner-card .avatar {
+          width: 70px;
+          height: 70px;
+          flex-basis: 70px;
+        }
+        .co-owner-card .avatar img {
+          width: 58px;
+          height: 58px;
+        }
+        .co-owner-card h4 {
+          font-size: 2.1rem;
+        }
+        .staff-grid {
+          grid-template-columns: 1fr;
+        }
+        .staff-card {
+          min-height: 112px;
+        }
+        .principle-grid {
+          grid-template-columns: 1fr;
+          gap: 5px;
+        }
+        .principle {
+          padding: 18px 5px;
+        }
+        .join-panel {
+          padding: 30px 23px;
+        }
+        .join-copy h2 {
+          font-size: 3.1rem;
+        }
+        .join-panel .button {
+          width: 100%;
+        }
+        .footer {
+          padding-top: 48px;
+        }
+        .footer-bottom {
+          align-items: center;
+          flex-direction: column;
+        }
+      }
+      @media (max-width: 360px) {
+        .card-meta {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .leader-main {
+          gap: 12px;
+        }
+        .avatar {
+          width: 68px;
+          height: 68px;
+          flex-basis: 68px;
+        }
+        .avatar img {
+          width: 56px;
+          height: 56px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *, *::before, *::after {
+          animation-duration: .01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: .01ms !important;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <!-- SITE NAVIGATION: update the links and Discord invite here. -->
+    <header class="topbar">
+      <div class="wrap nav">
+        <a aria-label="AGONYHQ home" class="brand" href="#top"><span class="brand-mark"><img alt="" data-fallback="" src="logo.webp"><span aria-hidden="true" class="fallback">A</span></span><span class="brand-name">AGONYHQ<small>COMPETITIVE ESPORTS</small></span></a>
+        <nav aria-label="Main navigation" class="nav-links">
+          <a href="#roster">Roster</a>
+          <a href="#leadership">Leadership</a>
+          <a href="#staff">Staff</a>
+          <a href="#community">Community</a>
+          <a class="nav-cta" href="https://discord.gg/9tCTDyVk6c" rel="noopener noreferrer" target="_blank">JOIN DISCORD <span aria-hidden="true">↗</span></a>
+        </nav>
+        <button aria-controls="mobileNav" aria-expanded="false" aria-label="Open navigation" class="menu-toggle" id="menuButton" type="button">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+      <nav aria-label="Mobile navigation" class="mobile-nav" hidden="" id="mobileNav">
+        <a href="#roster">Roster</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#staff">Staff</a>
+        <a href="#community">Community</a>
+        <a class="mobile-join" href="https://discord.gg/9tCTDyVk6c" rel="noopener noreferrer" target="_blank">JOIN DISCORD ↗</a>
+      </nav>
+    </header>
+    <main id="main">
+      <!-- HERO SECTION -->
+      <section aria-labelledby="hero-title" class="hero" id="top">
+        <div class="wrap hero-layout">
+          <div class="hero-copy-block">
+            <div class="status-line"><span aria-hidden="true" class="live-dot"></span> Competitive Fortnite · Est. 2026</div>
+            <h1 id="hero-title">
+              <span class="gradient-text">Built for</span>
+              <span class="line-two">the endgame.</span>
+            </h1>
+            <p class="hero-description">One name. One standard. Welcome to AGONYHQ — a competitive Fortnite organization built around its players, leadership, and community.</p>
+            <div class="hero-actions">
+              <a class="button" href="#roster">EXPLORE AGONY <span aria-hidden="true">↓</span></a>
+              <a class="button secondary" href="https://discord.gg/9tCTDyVk6c" rel="noopener noreferrer" target="_blank">JOIN THE COMMUNITY <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="hero-note">One team · One mission</div>
+            <a class="hero-scroll" href="#roster"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"></path></svg> Scroll to explore</a>
+          </div>
+          <div aria-label="AGONYHQ team artwork" class="hero-visual">
+            <div class="visual-frame">
+              <!-- Intro video sits directly above the static team banner. -->
+              <video
+                class="hero-intro-video"
+                autoplay
+                muted
+                loop
+                playsinline
+                controls
+                preload="metadata"
+                aria-label="AGONYHQ intro video"
+              >
+                <source src="agony-intro.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+              </video>
+              <img alt="AGONYHQ purple and chrome team banner" class="hero-banner" data-banner="" src="banner.webp">
+              <div aria-hidden="true" class="visual-fallback"><strong>AGONYHQ</strong></div>
+              <div class="visual-caption">
+                <div>
+                  <span>Official team identity</span>
+                  <strong>AGONYHQ</strong>
+                </div>
+                <span class="visual-id">EST. 2026</span>
+              </div>
+            </div>
+            <div aria-hidden="true" class="visual-orbit"></div>
+          </div>
+        </div>
+      </section>
+      <div aria-label="AGONYHQ motto" class="ticker">
+        <div class="ticker-track">
+          <span>AGONYHQ</span>
+          <span class="spark">✦</span>
+          <span>COMPETE WITH PURPOSE</span>
+          <span class="spark">✦</span>
+          <span>ONE TEAM · ONE MISSION</span>
+          <span class="spark">✦</span>
+          <span>AGONYHQ</span>
+        </div>
+      </div>
+      <!-- ROSTER SECTION -->
+      <section aria-labelledby="roster-title" class="section wrap" id="roster">
+        <div class="section-heading reveal">
+          <div>
+            <div class="eyebrow">The competitive side</div>
+            <h2 id="roster-title">The <span>roster.</span></h2>
+          </div>
+          <p>Meet the players representing AGONYHQ. More player profiles and roster announcements will be added as they are ready.</p>
+        </div>
+        <div class="roster-panel reveal">
+          <div class="roster-panel-top">
+            <div class="roster-copy">
+              <div class="eyebrow">Official team lineup</div>
+              <h3>Meet the<br>players.</h3>
+              <p>These are the roster spots for AGONYHQ's competitive lineup. Player names and profiles will be added as official announcements are made.</p>
+              <span class="roster-status">Roster announcements are here</span>
+            </div>
+          </div>
+          <!-- ROSTER PLAYER BOXES: replace each placeholder with an officially announced player. -->
+          <div aria-label="AGONYHQ player roster slots" class="roster-player-grid">
+            <article
+              class="roster-player-card evo-card profile-trigger"
+              role="button"
+              tabindex="0"
+              aria-haspopup="dialog"
+              aria-controls="profileDialog"
+              data-profile-name="Evo"
+              data-profile-role="Pro Player"
+              data-profile-background="Evo is a member of AGONYHQ's pro roster. His personal background and competitive journey can be added here so visitors can get to know him beyond the roster card."
+              data-profile-journey="Evo's personal reason for joining AGONYHQ has not been provided yet. This section is ready for his own story: what drew him to the organization, what he values about the team, and what he hopes to accomplish as a member of the roster.">
+              <div class="evo-photo-wrap">
+                <img
+                  alt="Evo holding two trophies"
+                  class="evo-player-photo"
+                  decoding="async"
+                  loading="lazy"
+                  src="data:image/webp;base64,UklGRipVAABXRUJQVlA4WAoAAAAgAAAAxQIAwgIASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggPFMAAFDiAp0BKsYCwwI+bTSURyQlq6gqVRpRcA2JZ25Pzaz1zPZj5V8dEwL9YgMx+Px8nGv/ytgf1r/j8tnnH+C3mO9HQA8f79P508+Dz7P0KXNmGR/s287PSHrPy+e1rc90nNb8foL+R/4/h/22/6n16f+S4N/5Mif/16pv/D0f+1GbT1RqW3o3//1N/2DE3/99kvyn1luarN4bXbiwworlTgDM+t46ad899gayrxfhNWtDuO9Ub/1xy2oA8kfFnvCJgB19eR/qnqB9g1KQxqlCWgBh+rIWEEbvx3eaTYj6LMkU9TnZt9oZwt/4T+Bbz5VpKifIK2XkWZZYG+8j81/sNjgVVNSstP+h0yv1SJm4VLM+uBGr2rGH3W/eLPovGeBb99jDqVEE3hzMzIdGelmIWhgbbyG8hnwg9dooRHVlgf/erZkwacZVoF0YLzpYCFBOGmIjQgV7kcoPXUKMo5EdO9Jt8xVeXjOuTF1Uc9nx1t9tjCyZBr1pC5gWpSQrOMnTsFU3vByfR4KHY+H0t33qt056T0TmLsWSRrW8FT6FIkqQyoWnCEZVvkeJg65PJc5miYKobfW5iuoakoFZfH2w1RuYiEJ9Sjeb8Qf6OSjnHGabou3YqmwA6r+P25L3yID7WkaFDFgcVnb9k91OlxJV2pZ9n6DqKpXik4o9KA6rwDFFvSrRNBubjBpoaJBnYXaoEuGRikebMh5evyBQbeaYvUFRn8OQFzLkqHvdVoRlTMD8kTBz1toBEldcsq4LVyeSoBUe6z5/HqrxaBhhdv19Z45U8ZQ2de12PwSIpTyGio0J5xYE/kfTxTpjdvPsgRxwvfE+0Dd/FuBmdoL71d/zZBoVr6LdKUYgSeVJMZG1eLCmzF2j00pYvSVKb4g7DO/dfGEmt2eg2yGQmnT+idexNOzhUQSG4hxR/XQYq+hNNWL0oXAa2A4OteMS0QDL6ynPjF4QN0HKSkSFNnr64VKxh5JdVukrWsQd28jo6ldajsvH5x6+S3WBgiAh8hb1NZjOyjW/MlnVsnojL87y0aPfSQNcR0FM4SvXh4J8kdvAusCgXPOS/8iWhIzqbQLh3PZ7aJL7uO5H9NwB0iqKanKn9h5SoY1Plv3o9rV6it8rVjaYs0BWpdvSjQLA07BWsCdDYCUuYOy5lkNXdstiOL/YHivqBmNodm6rNC6LW2Z/MPnNbsf/TQLmxuubGspkTpmiQAxYj0f67Ltux2bPiL4nGt3eIoAtMwmgkjnnqt0XHJ2UaCUemTQ9CSMvAOkChj9eyh2QnKh0uNdWDobeq0JI1df6fucNLFnsVQpWvx+HRG0ZixROLhffVOL/fV3ljJNhdvKS4qiF8SJNBZVYyPB8cMoR+feOSF6EMX9OtrIi/kvGJvppXIfQneBDXMNvXrDz/88yLS81W6TDTWFFS87tX+Ghtx9JcMN9O6Cr5UM9xYH5313TecLIznzYCZybeOVjnz3crs/tdXJTDbqDoKrjEFoqYlDQsKaSLvmTRuwYZHJcIpyTmjPjWBT/xOZhFGGDxJQ1RQKksa8YPW8A/MT5hNNNtGXF9hKL7Z8MYd7Ls6nlqy2AuOFrE6XgYO7iAsFug4oHw5eWunLvDEt+qZxVRElUNpH3XxtaGlgKMSl700tEtk6s20xgmWadAVjvEGmkcHnQ0C4wjzKhLtgovqnKiKlO7hZq8vtzsmqInGoc2pNeI1JD362G9gJtumJSPcH3uTTGHB+iqDPDWlmRhgNwp4Uz76MHzcR6n+3sWZRd8gxnmdyeRiYmd8pfUs9fyyPa+JpPGd09wxGPAb1ugd6VeJ/HIENtp0sjmXDe3jIvK9SJJlsbR/fIeddXCQkeuAsr/iBCzcIznEbw06f6U1NwpLv+Rruwx5MuWBC9WlfRN0gM0hGuVFMMsjahtmOOsgpUwvu6CuyZATb8dssbmZeoJ4bdC6w7oMNREgvApoyle4Dg12Cs4t5b5cbcAh5iB8QW9D7OkoF+Gb4GBFSRNFdagcKTSKUqnSO5Ddt/rqLsY0j3kK3U7drn/Bwo+ykNh7hRBp3GYVSwqXqP/S/VY8E8SE3zvYcrdn7XceRl44JyUGPuSCjPFLDPv2jyFSqDFj9szTLVL5hBlF6mNLJ7hcFbhJqFQMuYNxUFsxgiz9ONXzRfGZCoBtvIxMck3aIthnv8EDXuctgjImCka0rlYHLbvpsNIPMAyF00PhlA5BZZNDUMYZ5rr4F9wzfiW53M02x+w7/agTgHUb28K8+YGg8lxRQq2xe1Iba+gmqMeDNcoWlFtIaBwWJqub+Y8120clifjoQbMhpVEfL2PRcltJpkK+nXsLsO/oUcobZaaZJkJj0M8sdv67D/XTua9TOTANgNSOA9yZbXTD4bHqcbPsPJ4VKK6IhPNAN2uckEqeAMkSMh0rka/G7rzw6py8Vgm64Wdm6WeYXo2jbIcydU4tzGql5cKx0qCQHCP5GCeaVJv+xvT8poDsGv6cvXdtz0ANyhLsAOvDszYjOl6W0U923MBGmwDauUpOFRPlji26be6EpiUkRvppKjXAeXq9yxoodS5IGpSWuxhRkAYdBtsgG0Rp0aJpD1RLKyrDJ3CgeBwJMbU1vLpxGIUPFfOC00d5vSKtLK6QTYe14F+eeVUUXKmo4+moAn7OVtaaNcv4spBlE362YsQlDQA2sw6NCXtKaPvO7aemKgiYppWXj9rtbgWOWHaI4fvPtC/+GgeGwNB5MsY04l4yuHC6xeGmWwJjtr3siLTavzEJDqtwPwMLr7k07ijcsL5otEg/lKOa++7POKUxgYdgDxpTEz32PrFz8G4DIciQNinKL7er8hYY9NOPEbcIaaTOy473XorHLlPwHijJZ8N9TcZ7cB+zdE2vtkXTFOEggMkejNr3jKS1aN1FVOw9EYq7nxfFwNlaqj37mS0IOyhoFDFxaY9HLon4bVb3NP9/0I5bLEdERURNZDA6W5k7jq5dXqkAmBVwgwp6fZyFVYWw5+WM+Yv076kejwq6H0lvSwJS9OWuzBIUMvYVlXwQvSCbkU93H7pApn3VjYtmzBd22ztTkCNiKmfNqMs4SSViqSibfL9J6CEuVpWPm8O6IWPxbCSqc9Z8+dDjEYVgH5sr1JdckFSN+57tjSxiOXN98FmMGNziqQBLsP16zeletm6q1Iq6IVPVxLTiwoTQT49riAsalbQdqHiOgTfDZbsgJxi3e4d1yQwnm+9skivN4yW9I/5UKQu/uHgJnIVCaCDmjO9V/Cn3rz/qDrbjAnAF0s9Ll2AXumr4gAnLF0YEO1qfyMQn3ZllltVhokQ2NVXh4cRqKv8XVgeM6ElFSFsEvYVil4Sts5PxmD4yOWPiGe5Y5ucOpdMFqe4wBRyZetnH5YaMJBCY6163Jtsq8ksO6UnLgzSYuGjpSaV3eirqZ/30kI1Ksds9Xgvlcx5aKHPZ0Ze6ZIfYHbSDf5QsmIYJiQcvasSKl83VaWkL5qSg7/fWgpb7YPlVFp61/MblvGSo/Q936dXIpULx2d4ElGqUQF/m11Xv61TRELdupQx1uSF2cQDPz8rwR/ch12cBKtuoPEUBijUD+kdtYZH+lT0HUvaNfBxFyfZD6fo44wcSEWHguPVWuclLL3gkW5LvHMPcxpBiVxCu8H0ECK7SxEi60xpI/ipv75BI/KUOavircaWd5bAwYqaeFe6H+I8f7l0yEYaLLhqLt3zTQr5Y6CrIpRL6IXxAvJyCVDnDe7DzW1/+s7r9xAEBYGdzxoZ4cMczM4vIbYRToCF6IHQobsGteaSSBFn9qHRtQ1WKCX45pcc3rTJgPfw+dyieIXEPSCZuZhANHMAB+0GszU1V80acZzC8qtMRrIeF4lQ+nB0g1mQyl7fITCHCiP9RgjaqlbOYHbOJFDGXucDP+1yYTYMfxKB0PSSFinmxL7dfdTtYgGa0LdDRoZg+8S2a0Rydqov7fQYeJCIoo88Swb1wM5i4uf3tooxYK2HH6193295FweAVbf8tqZd8hyCEiZaSBMeYJOYHtJZkc0En/qyqijg77uOsiAfUhbiLSapHwS9XjkfxlEsslhBH4Oe0MuFjJX2CJsC3cOkGt9MZBIJvxEOiVdyvkzgRlXcZuQgFUp6Gs+AqzZZ3ZY2+44HrcQFfmGBvjKSX84HkAFYHWbg9Jsn6zI5DA7I8Z/B0UsdEWXoY8/q04Z1HyvTOF8gsyB/ZwfAhxvQAFGujU9vXwUiB5MhIr9xg9d1EeJJCN49W9rxLUQ5PHePgF0CE+64mb8skgvg6nYHBF27qHQGQ+MobxDl3valrdOvQSlOhp2BrfylO+7axnXJoXmBYO9RdPj3Oef7Ja+/6zJVBODLpB/RzUZYIqYEZe/LGaM7+8ogTHpFMuDf9StMAMwnDjsp4AXM53VQs8Uu5IbaiZAERmD3eEWasPsW7DGE+mqsEqRSWy9F8HLjpLIwxR13brhuHLdCiFY0+fY6lqQxMr3G24vugcWYg9xAXVsPaTJC2wYlpnEHVqhPH1Jh6o6KeT/06me4F/2aQVk9JaUl//w8c7YOnvsg78zpyNeJH4qvQwWz3aux2aTa5t98yQvdQ6Mrd4LkUeyDvXsulHhkahSLTjVx/vjFOXELHFwSZQIXLH+POM9h205mQBL2ELTysMjSIgdFDQT2csUiedRz3+tr156SVZVestrvOpoNoR9y4d5JRkVEamX8+DrlhJiIfENJ5AqVUeJX3CtbmudNSW41nLXX6mLnNtEoh/B5Q8B4KZFnhtjk6Y+2z7jfR83+7fP5IJi+k9vPPGziIIEzUA2h1q68Y6mTNWrc9FRE9LpHeMD02Wb6Il32yKMGLNLg1jpTFS2IiLd3Wi5tQZEnwYnKjGfZ0B3K58NWcGpTDguN+wS3fxdtoRIo1SyDaPaZIFddmS+HMoJVX0OnG8oIdIvz2iIE728uRE2+ypQr4MDxprmENZLkP41Emqm7uEdL9BWbh004gZOc3t8VNdd6zL2S6Zxgomr+DuueeQCq+WOaMuewtl15YK46NAb1fcgI8I432re3jevBg8QVB2mYZYTORfNYteToTcKDbWakndkNgWPaD+6oWtAACivErN75lai3zoFl2r2j4gjShy1dtw06DJ7mOO1walkU7bs090AdAIU7GVQBV2IIoOCWBLzlXemJ/fIjgPrr63WyAR2sY9K40r8OTd/iISwS5DPq+wBr6on6KWAw4SfZ1La76rPXtW7TRV4cDG8NICHqX74u/80Ci2R5MCbF9mGwoVUE/8j5X4mLEcowHb4OvZV+XRcYJw70ZQHABq8kRHseelPb/DvmyQoK+YHrk3hJAFvPR6z4ro0tTeXJzoQh5vHNquOe7L80n8jQrCBQVlsSHsmX3lnzas81JEwsCel7pnxSMo6VO+xPvikrZ142GTnV2NdIn42WfO7rD9iE78t1oBO8P0riSU0OOenIZSeZW/za30HnI1YYEESZelGT8rlRN5WLSbu5+F6GfvEyFD/o2aWADPDI/14Ivf5YJ8d1nh3CN+RPAoBx7k2HiyVj2133X09UpixAp45OJmBIzykY8bWI8ohjiLw6JqT4w2q+rFJE5gOMSfkW9hMXPlNOva31CdRTr+Zb3p8l+7sNlNNPz5Lqkg2CxJluZ6GwTmhpMjZZ3iEl22LGnEc9TKjDRctDa4YewIHJl7BJvsaBgofu5tO7/Z9wSR1u4OeHZgdyJaIY2zEmy9x9XW7/Hj47lg1yw7AVD2FoRERSytTuxMEAckWz+3kryuFVP/EZmrUem48tc5jpVPDkLPNm1YdVbMk0RkVO8VndeV8RggY5vDUZbUsvjqHfhEww+DkQGDNFNsGjlSJdB0i9FDjoia6KCBZeETlby4R8MCOkV1jo7EV9v/Fn8gwn92CxFigorqHAexMkzxnjXyMYI/ReLZrk+YVY3n9c7+klMzWEXu/hQCt0+s4rkzebjAFzAE6Sgxw+U2/2at3PVtdyHX6AoNqQPmNMNeLOtgUH9aUax0A4VSVHRJwKC+/DBavL2/bJuVD+WGItSkeKKMwREyQeXjFJ4IVMmPENopTLc6i09kXvz4s0c9MiXG5uHxyRlRTVKjPUseITSZiwHfNUGKtyN9FdsiWxUTJSMun1IMx6ph8LJUW9wvBDsd13WBV443Cp0u6kDj1tpD8xtKMLN3ayV48gxrewvpr9uj6OYxaIvyR9fwf9L3WX1qWl1qyIFVBqkT9I9dLyBFUl3A6ExTZzdEQp9eZf73Mg6GlqpheeViMg3ZE0gMws4iXuzD787cXHyg4/t3aLO9SS3SZhYRXgLgNg4pK5y0AAQouDIJt6Ho0kIeojWc0+AZQ83HMqNmz7gunFDSVCNvDf8lZc5pGO8+dnKmJ0xXp6MwTXpC+gy3JPi1dFIgdmObQA4S8Fuhl9xbNg+q7YZHgzzVLj+vEuoBDPmYd8ND8ZcHWPX8M/WPjIYyG76lZnoPg4QaWeIQ1GosZfVXG4QUP2NKIwaniLcsSoGwA5MFCQwkI+ngoQYFOPaqMIBH96dLmWTXliv217qpBbqGWQ2pW+gDeKJj30GcnCFhq0XSiJ/M5KNyakpPHQBpVqBYkRKJdS2eZX8ompPTv+2UQGT4+JtPFIRVhppEWp5xx45k2/Y7sgWjK2fiVO9vHpOatKWAKEE4nn0BYr/V2sY4oVb9YEQZu7wSb5phg59x3yGX5rSpoA8E7MKMnOmd9BVk7sjifRAdfC8qEjLmEfxpN6VIVM7zVA3HP2ME8zsmo4UJT7P/QunnPw+E1RfSzrPeFZYDLqj0LK0LxwLyW/1olLxego7YQgmEULQNDI0dxAoq0Gzahnt+HW9g1YXzhJNhYEXUMaCZwLz/mc1JLBllfdoBH0/h88xwJqQh8ftgaru+MW+nNHF6kDovr6mhtqiPOx/qw7bPahmPD4fgD8rtE9+edO+d4SKBAGxFFucLUCmt5zzPIIkoVjFRPqLKo0pBxwmcY8oPa7pOeHk8jb9r7/PuGFeS8RYNRjubWzoRwB59mMGCAUWH7SG4GFmxpmdRoWXeIcXqETnL+JbErlu0akL1wXxm/cSnGjsyq47FvCwohGbnzThdS6YYFUEvWKUEPBA+WT5rq1EK14n9NehgovwdxHzizHr/K2PksybzjiXxLDBN5r+avf0rPJmem8Or0xOSqa38jXw4R9WqDSYqyeFElU6yuXNcla/Opvtg4uQ1JStQAhvssm1J02MrBzgI3bzq7wY4bJQqEFygZ4ddB+0fOJZQEboD67uL+NB4JwkPoAgwDi2Z8WeJmFBTUs+0nicDmAObx5V473vQUNu6ROSYhXfcIqPVpssL1YLXBLsG2R5PkvxSSVRXFcmduANgmvX97C8rJXqW8jMo/RebMKhcCJ479U6DUmIiqAnBzF8BkSnQf5+H4p7qPuCHanSidA+kkin0hf1Gd1rbYuIjFT6AjE2y6yHFJ5nsnnq5PztUpHP66zv++YvYDmkFR1HAqcC4wcciQsxAJM1w8S15DQ+xXNRdXFURPKUF5Vz8iTVwspVWLXhVMTa0wibKKOPsuOsrTzsjtMADjwQ3b5wMBQTgkGClQyUUKMZDzztttMWPlnnHj81dpCgYRnnVIbGb9c045todsuKGr9tOTsc9gyOMph6DcSLb1/NRopgrdiotcy02k+agzRAwFoZ34+VW8+e/xG3MWOZPuI2OR6aCzLh/eUytmP1Adg/nv5ypXijoXNPXa7VavFyPAcEzagcHbVAWwxqK0jfpOE37fpTxmFB2ygwRD0OEwEmU5+ALB+IRkUaB0u8O3xbfjzSEc6zEq1kVUS+KLK76IrmZEFvUYUWPeChZnPCDf2mPZONmHKsqGjNo8zVDScHZIH1GXMftefIiz2OPFVx1otzeBG5/E/xcgAP6smVhaH/nDp7sWb3+KG/XGdYuI1Gr/U9Lx5LaYym7t5XW2tZzUkzhK/ixMfor2fPPhWvZZyBItdwj4r0s4QpEXTT3FmcbNiKP1juQRW1QQktd8fXs5Xku/DTTbV6typOoX5M82wXOwYlS50kIdEI8Jrpz3l/T8G9BTQ9dZceKi6p3J1v0L5XGNSJeEC/zg5Gdo/F8BydwSyLEaPS5Nbt7Xr++sT28jcHq1bqOYbOj3vWn0M4Lv7Fe0aSj1FfzFsZOpkp6jjd/Qi1wDexRHwdA8HBdkDufCHJp9Mt1RvpFyTX52RmbTBrsU9MV1nJTis9q/gYKew4w/aNKGHcKsqH56AqHUdX9hrAt60Jhkdk58M4GO4+fCDIEJkCEuVtCK2tqkCGr3bIX5FZ9IGPnZmYM/dCzhqfJACz5pv0QAeuTEpKRySUl8Q6l/+3CjXzZ0tt4FHV8St2eTcgjvBDINxZFY+Tvte7cJ7nvMGl5EcvjM+BcULl5OujIWmojEKyTfCKXxoidqgsAOnr933rYvdzQA3V0qHBtdIj5iNXMx6x+qd6FZxmW3Fr9u4qsrvyGi3BFUSxYJicNmKcfGgMJBXTSli6o6WqU9oa+/v2VXNjeRYo5U3WVTjcSqJ75qhMUcVWV2oJS+1VuuS4bcOZKs2kMtthGSoxwslEaKiZHzDO219H5/SZmNdfBE/87jpfVlqUcnaNNx6Xcof1jKtg5aDyFlGf11fMPnqQ4Xx62cjCTK7pUqWk0F8SdZES4l/627bcY/KSdBdvwYvc2kMC3xf8gc/UeLVsTD+GBycyUchZ1EhGmwE/koHTZPDLXti1SY/Sej8OaCGVJuQUwLhm/FZN6XYB3JDAq0wHqcIrhNjfPQQ4GwSuwsYHOS1+3pFs0h1OgHeK1YCM49pMC0EQJMA6kA8KXVY1gdI080LX4OnZ+0+6RUnXjflrnAd0Hpx/cbbgluenOmGow8yYyMIOCkVOEL+T1xi5SjX6TL2LPhlvR5wG/KinEqXdz06aymNMdYHNBE5GhBPbrSzYn5xTLY5N3sJuc0KlCFBYhmPFcqc47Ulq7aohCwyccOG8zMhDSrLD9f8zk+NpvcRcQfTrbRFEkGkr6suMEInyisa9/Iqs4SU0yhJUIwEUZB4pCLR+o3Y2D79yzG2HuJxzy7OlQdbXWFWMwC8OapHRUiqxBEs+gyJV6WS4bWsmHIEFd6znc8EhUCdjtFFNOS4sjk/vaeyV8fWoMN76otVTTpJtaYB2Nl4N7AYee39ppWmWNW5LqHxaPBnlujjw6EuEhlIWZME7kxfzcgUMTAfFJXjPpTjtnpGTt+7rNdRyEz9kr3lf4Fto5YwQ1ZSRN7x/pPNDYcFSpIjvrHRiM3R4qagZDSM8uuZRFhA1zFwqdjDsQfUl+eQHTycQrF4IVP7ELgWrqtEzWTsaRCeP/qEQqlX5HEePOIuGlSghVFUFAY6oZwDL4VXah3clwicYnRCnTaMKUR7r6Aq26J0QlVwNZ9H/ARgqqAKl1+shmSvnrZbow6JbAUV6JmQANX9IAUYiEBO+fgwloFgpVScldLSuodEjtS9Nwj5KH81UZgj0V0w709q3Kir3UR0ga9WO4a8hr6Q64wUqnIhTFyls4UxQMu8AEaSSrTWrh6cxSE45xNaSuz587PjLjjiReztLV1DpeJ2x07tVrrq3VWkR4VpK4O2suYJmAIx95PPsuPHVF8TQkvy1m0TUh81fSBr+Wg+48KRXoRt5pvMyCPGp8XUMZrWAzZfyqD3gsV/1k0IKTckE96M9TBbDzEtaxg6jlRtWNeO0pFBfzrL0zMmVVYuWxACmsS7lRRPnJOOXZabQDUGsdwVtntvnQDqKAHnZyIYVTyS6ufbyKdRCYjEWXXroLzJ/7dqhn4dwgFUnprs5Qn2YCDoZRZn8OsEwVSdfMqeaV/8DOa8d/zm1Ui4miOild6N+DdUxNX5MeMfa2mbWmnhE7our77GbznIcj78U4HiiAclqHxXpkdZsrAKcCcDgKqeRYtMb/IRKnevQE9XeRWWkSHDHuY9faBRUEu7q8bN3hTZxsKb+O4R4S1wsGSgpn40ZCqNHqTnlNeA82Y5pJK8h+boPwsoU/wciaJTqYTmNYQyWBGVKLvnRMDULDjrSYzYgsZV45NCPwhKHo5Nkw5QUszpzWpxzAuXug6+pdni1l+zWks17cpa++yBXnrWpXrj+cHd5q7AG956r7apPLBa7pi1sMD8XC0CIvQg0x7mUiBPqGVN7LE8E4hISs+YT+iUzsaNBeiqoDX8ln5awz4bai/RnMZ4ko5F0ygvE3XCqV7mAQrz5sCHXhXZ1u7t/7BDy4Tm0LMRCGBHFFZmzXNnfjQt0CBrMBo7a+Hc+ZLW2eIF+dEEXRsjEEkm6dc+bLyEBmFtQRoiaXgEPkJgmXEqSsWPLK6M52ICJJHm6c7aOS1DR8tAZ/hB4lQUCoFf8NRJohIdRxcDzXLky9vOLmIZrEG3enyiXyfxh3tDqxvW1UWGTRP/ni+uBtukvqaVOxpe1e/XF2KCce74jsuBqy+5+3Lou4e/uIpF/6WJ9dUtxuLc9J2f37DeddNKmYUHac/lSHry7DEH8W1dYRjq2UHM73wXUoxnhWJIE3quz0C5LqmG9lioan3d1gPNcLI1OlyJxUSCz7pzNsowqgMZOJaBRVl89ag2FfygMRM0pVq6H7pHXpvUprVAUbx/RVscafubsAWUzS2gVYmHL+SMojiNHvjZG7BweivTo8yWmhElE9pLEVDrMaMtMKWp58p7qRkRmP7h8YiqDBf4zTaaAi/iITjYYnQyGQXvf4GIdzB/0JXLFaj6i8cZ8Do+iPF72hc38tiHis0s1czMhMtmWNhHnP2D5aJULA8Cgejb7bX4bKSV1LWS3aRno2cKQOpaIOVGOEyEG/MKZueymQBzkKEc8meIAoFP0Be+TO5SmvMFl2OkYLVbyYEwXhhdKTnXK5x4jLTsI9NbVE6GbdDO1MdnDdzuA505aQWYRy3co9vMHB5LV8tjFxnn776pPkaAwCuKZWZR3eM/4kQkGCJW1/2glEFTk5eON+C/m0aTeElcFM6vZPSMLjxDhNSsjv/Tah0tRrTwafoC75VIjnI2d+jaoNgJMQpVum7r8OU2MD5ASHxCRNKeMJEHPKzBqiMgPZCbq6IWjRZd6oU6TtSSQW3MqMQG+saGQGa+Ij/yh4hIkz7S0XvCurB5yecmmXDn/hqzknAv6DiRdT0rdiEZYIqp4A9ypisTVTGUq6pTk/nCDg3cZC5fKyrFloB49Gikzu8qvvNd3ZWNOQEMmYzfw3qpSuWDIXtysHc289fovUdd/pNR7oMI0UxxTF5Sixmggln179YKw54fTZ4HisXo6OhqxzRGw07zb4sQrcTdwCfXv+l0sQ5FY5LAlmpcbR+cLeJGMpJShRNRY4UKCHExGdSBkKJcLPozTUuMU4AM+Uztng2cDRj5vJ0NvGI/UpNmc5Ls+gNtLbsM1mXZJr1lje8+Gv2l4/8FIgthN74zAY4LusofUubyCJpsUQ0zxBOVgcGfGZjGFAjdwTLuPqJ+WGbFfAf/6v2vXqH5rz6Tz6y9CXtH7D7BmV23MH9FClocaEOOBPLCc5NkMLycw0gRsF4n5MHhJJorFK66P5hNCKfhBXcfjxqMOQI1e9mKzCeq3EWsZT8iBYwbYvJHecvAFp9RPzzPzOXWI8hgUQ5iE8airCbn9owxiYDHLBowdjXbZjrskinG/SmTRcdElPH4fCm8RAooR94aY9uooz3z6U2QMsrfk1rh+oJtUrcM4iWlRb0CwgF0Q2eNgdtplVNO0yowwpA2Bkv4Lz1uUVBKh0lnuZhU/I9pq7+cDj72T6OIKsDLjPSIP32bYlxXabSn8W+vKwOilCLDcWsI47ctqAJd/CbFvA8ea4QeKOvrwfyIgeptN/zVgEt4vCzjk04p5UFVhZt9k9yYwwULjsaD7jignYN7JIQ2F6j1jyPY0UalVMNYAAXNHckK8b/EcOJ8QKKJdhJzNocFHX6h8umRKaLbzJr1hEa9csTGiS9W2XWyNhCnrc90Arx2dDIjzgA3wJpQPmRDuv9HOxbMVwR21zm43j2A6ZxLM8ku1fcndHDfZ0ZEcQ8/+W0iFZY48FYAO4xe+Ak5VY8PmS2mq3rqhfe6V/etR6S6SEpiwzNKfOcp1jUaVvQt4Ke/91LNg3C+QMwPeoyD68fiTI04nOA346pVP6qGcNln5xGcHkzaDWnxpIKCWs5yGQxLqYer+szuqYyk9gDgQZ9szjxoetIymS8Bq5DYGwa4/8nQ9e4TdpzLiMt8b3gukoVLHfjkn3Ki8g57QkdOzMYVFTYvzELJnB41i+GBKAvoZDE8GI07AGU5DpYxSd3B0zVffvW0oqK5Zml6I5IUrZ4QEmY+QjGhFfjPMvslMrQCklwlPSSVqXn38kMkiYz8nrnPI1mH8QGCD8OPy014+2g32svgvP7GbZEd5Fpyn1ZkhiEsmi7JAdUO1IG7z1pHuJYYJQDXkB8izK1r4d44jbRXD4AzK/ixQtV1OcFLsmOGenkomeSdEi2FEArI/YWckSNqam8dEa3kQNltsRJ26gxGkRY9R71K8dZIWqSTYSX4aZTs8dHRbo6Js2Hrqf123Va3QRykNnT1M6jlmNpIkAoepasaO9gSKwr+NB/LytvtveRfFdxznIIxpUFlixSVRtI4+uZnNbKQo+b+jljiLGnIjlPuufJWs+FSXLNOydYSoJNl/Y2GyAFn6TLOlQpIoNoBZPB8nfijZP7ePIKfNbselp9e3PrOmoRGmfpRXcfX31+vdazthG59JLycEUBV3MABlNb2PWUn5jtVjuFbTJ+cbpZAgokQd1fbjr/eCofSSYZH715aab2bJrCsmDRiHzHrLxuBTIh0LQCJkXs59/r+v8AD1uMbkgnJAr0dh7G1C/q42+r2C72AJpe4NHW03pnMwt56+5j9axiRDhC5Xnau53rsXOEnwXnQudsjTtYL6tHbnZwzG9+pBIyB6tm6uWKoFmNvmpQ+Cz6K1yvensOcye8/VzauNWpsiVysFu96sV2OXyzpqOU0XS0W2dfgXdAaOgLkALKSm5R0UpIUb31PVvCYfqrHzxErgGQnMJmn+z6yZoE6R3tmW4onfcB+D3QqmPYS1b1UoDsX60RIXOavjHOGZzTtuJsAy/wWzvlmPS4UnaGoXGF3obuPjzDe3fKoiMISJboh6gSBqzRwVkBFMRuGpyeO+3A7T7fDRiYpenhfuzWgu/O9ESELsRf/86oXMgmDKxo18f94r+SLQJA6p+WSicArMEVE3ihgUYvlrqaanGkexDs+W4kohiXa2ta0/kKg72VQm1t4WKpbnbIzAwRXlcJ1H5hlPS83nKRmxUgsxpYQcZbwDr4Zg9+dSzzMb84BX9obLgLDl4bhNjABcqg5vIPwOFrAGAjoheDH56DHX1S8LiuPS7AehLkh6aAtmC/3Ha1kzq1ityElPaAxB75QM+ZShQmzbMcn5YjLhkzg4vvrVxg2LZpWiTmcAvptOuRjlO5qiaNu5joVyVqGtT6xCVOIu0S+sYavyIsslWKQob/d+DE35Dg3OhfnPMuD29fAVFomPmldPabTJzzMMvhmF08WGTVbVvJy2utRlFkoeF6O8RAP4QAZzXwBu4xEbD+VSMedimD+JYK2AVes3rSB0hXASU+181skvB3M1tOPH1Z27UR8RrwScgcQsaH/erfZ0p3UXn94ht5qMEn/8WN3tMqnI3k8lQxQwAqwdQMKDUfhIjnGhN0LbNeSm9NsrIQeuGXCZhuFWYBzBSqniDv8597eTzTS4uj25OTO38qxzTCV9sZDNsOhvQ4MB7IFdxarQjVn+s4RIvjxOleOqMDCQiYRY9DfSBFcFWgmp6pr2eEYzh9vKBQmv7r5LKBqq5rYVF0KujyVO1BgCj0uDtmdXEyZEP9C5rlALuYKAFxNGopSl5PcKj2yazRg2z4LqoMso6Z4lH3aNk+nJYsfEIISP+6v0kq8BDBloPklxIKNC7NEIiHLWm5T0UGx+OZRIuEf+tIRWRs/4iciJF2jKc0Z7UU/WZqFy107UXL+q1cwVqUY1m9865cTdOwqaGHbl+Vl+W9kRp4qXVJlRzSRx/STL3iEKYqNv2HmmumGg5f7SnuGX0d6sPt1+ytzszmF/4RUBtahZbcQQWy4reNgdPus4B2ob9ZeG4M0jgufXfPAakJ+Fx0MKGK66S7MCuBidPw0wJ7QY0/pxXPcYWuBPU6vLkn8X/4vXfL5GmZyC1K9SJ3u5d3vhU517+jNyY3gWn3yIUMDuSRWW8Z15N+e+MxaZAMxY1RG1n9KUSvJBSTeJWmXeuPmGrYVEk4ZKhiqiztFgkjUVaALH48BPgpUK4/PSk32C8lFcM4XB2SDsT17hBJXwmi8V0FUsBuWswxPBy8iMuRBePm62BiesIIJuTpz+pdjsZ41vyuzUwDqloWQTL/vEU1OJD8ZZsePaOO4juSRack+MwZXYjvULZ3wU/PhAVf212JcafCYpa/sf5pOTxOhevv2VnXO4qdlT7ZLd67Xc4wBfDaRnR1oDj70RZpONCywptOMxoRI3A150cYCioAiEMeiQqkYJk5PZp2FeGE97hkRivfe/Ppoenj5nfvvDbnqnkOKJMIdjGez30kVrIKhhCAWijLdnykDLg0mNSjyqI6EXpuypQ/k13vrTqnfS1AIwsKyK+QmP8HkTxKrhJqNRBYcJwMFD4moCUSWNUZjzMIjV3RK4aTEYfBugoE7Bd2HoAjbVB5JxJCORqeY9hBiYrEQWootywaruyAExBR//P420nLoeTBT4T0CCATtR+GAAA4AVBoA8aM0Gi3A8ZpnQ7d9sPg0DT6ioAbAG76LfgXTTkou3Inro6uNh5rWYrFzW5cE+qcx3LkSE3zL6kiYJOUgOni1wsH1sKWhc0chQO+Fl23lgqVIoLzW4ZrMhZ8rfACK5kv4wDaNEXfqBA8xm8MULWM2VVsws7nGfU3KEsIU/QfCunI4OCxjt8iL7yfFrTJ6rm5cUFSb4QrghL0h8e3VJybdFwsyv703ztunznH06vxE+qXZBtrroUWbrQyOKLorutBst3Mrk+Za2FM5igFA4Y0GXHHG1h+drWPoaye0uilc3FdClrKqmJM1jRocXTiXeWmCJRT9ohlyUc49Lujh2onci39OmNL+z/I64N1REaKFP4ssyLxKPE1w8Pt8YehR+UivssziBRRPEGPhp6NJXpDuSOcg23PIfY5SA/O9jESqg1z5+AegMdpRMNzPt/t46D4oQT/o6lFPogrIpZeIg3AZ9df1ZUHsRUEDDMQMqBumu6+bUl/zIMb4NRN131vQxY8mmKW2G53Asx+B7rZJnfDRSm9mgUxdGP1flyrttQc8iYCGf473H31kGIu2omeRe65zHkUTgAvlccdfWTtUYyNtxqMIwWlu+ndetdDc4f90fZas58v0E4ksEEQF7dgtzcJDSaqqw7dkz71eRCKYxAySh6W/oQlQP0XtZGZ2gKTEThTXl7ZIhe9uk5UXosg/qJT1iL5kAj05XYB0XXTgeRNWjDZcsFE6RXg4WnhzhPDIYGoltWsXSe2KXbNbHT8TvdE2AJv/9ko3h1bhCLX/1DBTr3Xj7NaMIicXhrjXZkzr9X7bJ8qgKuWk5QIJ5JUepq2lhPQSQpMEJQY01G66ROSYxkCLxKrJk3jOOhipl3P6pCfZ3SQOnLgjIzruIYIU0uxHm1O7M1zHKVzjtNzbCbOSQ1URhe5ybkElldKuZYIwm7xpYEhxOiqyzj3nqeF88DWTQ+rlDEWf+PsctgLwwxqXZZ1g296dDoogvgk4/PLhSKSEHPAu450CVIRwJ4t8b49HWx+5i1S+yv+ns8ixorRQaaSmA9Ui+hNkQW6AO93WI02c9P/MCV4PIADDPHnkBgaKcmmqMp0l67yVnahhyi9WliIzKxlvZnut7thmyik1vEkTWQNnkfIZbre78FB1LMgBRTHz6RH5OPqoLY3DvHLFP67Q3pC4fv8/z+yOmwKEyRZ9kOrR1YNYOY/Uymxyjg/cDTl8TM0Ft2KUTmKFsKRGAIEdecisTECSXLWzWd2BSGRFsDPa5LSUlLNKynHjyAuZ+xBTHzLEN4Cg4huiVdrKFuKO1X4SieLHTSqbaEKVQpaR9as4hKw+KMjg5w5KSwOSrTg20sdRHynqoZF72C0/FN4lMU6b49Fi3g/rB7ilPyTB+ArfdToG5V0N/YaqF4Ejs/LEw9u8g4i/poEUVp8IDfbKpJZcv74ziKMpcnIQ/tMgHKw7K382g67RTvI+38yO4Vqyi0Rv9d1kicTMdXnP5/A/Pqz3W9zAMY+SBktuoFpFZgXAXHBw2hTp4nQJSVkn87rQSOryvshpDASHTOu70Y+rUMb1fBw8vzIDwfEgZgF6koitVR7xeSXfLWb0TYja23telMjHrwuiwZnL/4ToVBdRoCdLu17REw99h/XAEP7vTCTnXFC+9ZQv2QakF8X+FKhlUhOW8Xyutpu0AZpSV7r0vIeFjyYQfFCgdbJoihv2fAn3O+1TF3rw6UaxuDoRUSPiouTycTU8oOBtx0Dd+0Mr3E0Sj4YqN9FWN2nw8lHc+xjL0r/ncjFPy9l0NStgONgplYf1WzSmv9l9YlxB7FHXkL8+EhWEwhHRRZ2kNtVcwkQoMducJOzHbHo+XTJY/cDYAeOJWYxgqMrEDFQEJ3jG1iLD67XC31CKQSaBuKigkIfsXrTnKimagjJxs/J1clLwplNrG0R5QKUvMlShmAX6z/zYen3Cm80/JJGZgAlfh+Q1JVS3gm7hXwBX4kMXmjIy2XzgIqKV4WDHPlGqhfYS1J9+3ZT/WUjNNV2n/vIEE+RjQFFlXJqmIeLdrUuB8Ltdz6MYgmUx3se5tr8CSW1caLIzu06G7QgHg6c6AOsu1YvRc5SCWhwQPhMM/s1x3fHvpNtSD2Vao5YzJ6o3kUriz725Gk7f4z0dMta52OK509Ybc3UI1rWiuULsA6cEIkQjSj0aYVW7hGcP56RohCP5ENfz6w2QYFu51iUVHU2nZM4VDyxU/5g9D0U+KLEjbZyWf+H9GHlR9I/HnP9ssiwiGtBjbdu7HKUoJSfdSke3TIGXeQExZA4uutJx0Wc2HfHFRtfecuCdhUrugRRZgC0Dcl82gStFDYQwvkPBLyH4TnZLXvZkQDBMk0HI00tsgWCtPWA/i69k5gKPpnVR5lwQxQHh+ql82I880i6UCVsHQkt26kP5U/Nc+GgXijO22/xMD/kw+dxG+WxVOWIrqq1KNRZUhzCn+jClxi+NaOc7Z2tX1qPTngJ2B6L5kNKATx+hWclgD7cSVXvWZ7pDs7VaDwqvBGpY/gGIC1tzxtamxfnjCcoNTwM8Fy/Vfvs+AzNoFSmpVx+tsdnSoc7rTLf/WcXuWHu/yCMwiv+zqcwCWm44yBNR4HmCilStYZElQPKTW3rFp2z6vTUKIEwqLDrSGSjZwGGKEhlVGQKvjckYR2zZP75cdyUS8sDARMDVGwGO01rVUhGcUTclJlbPCegOAQX58o9AEOonAqZG8IhYNSzijNFeXnpfgaqaoQmCIIzVk2hkIrWTyhIPvri9g6sHUMAHcSAxeeSi97jgkhovmJDrF8g2gVqUFaK53U5aDJH7928vuf34CtZ6KK3WjiAuIeyjbxFfAoVAw8hBzHQU3HbCfi69JL24T63xwKQyGUMyfF7eLYVg/EyWf+vD4aaoFxnG77m1B8P19cwG4s50C+Mux9Y5ymmV8SZOJy6/Ve+KkpVD28rGX1+Dklq4ImIl0yveDn4uF1iShWANxmIi5jtygj1WeuUf3fMTtWmz/YBLz53BfJERUDx8aLarWzEEfSJUreLsQTrSww+6iDzYYiPoqWmZaMly76osd3bfiins9XcExzIbrb3Kkn7z9pf8aLfdvKeGHPdGmyqh+3IjbJses/3rovC9clBkUf1232rfenokLPK5vjOqlGW5skb6y12az0tN4kGvr6gSrMagUZhLVxls/UeAkCd0A0jIUvqsQyfsK1lD41B8DwySqj7Ek6fqIEGDi38a1DH85GvXNQzPoly24/3/LfaeHdxDQOFLLFucpw/nLNXanw3m2k+qZGskt3IkU7AWq7hViKtMwNFpdUiQOM0nOyWJDvuLRMLqEbBXFPbmow00nGQvJy2SNwd7DS2SUJwyTVMChvQQk7aEEmRBolzSomd6E+ORgX2G667Srb8rhGEfigZHzU6ZyDPz+oiJU9s9TQu7kU2UHMCTIUA0sBo0E9UU/4oaHNfeUmWeRkaTYN6TXIAtZQTvi9j1ISBIcEVdYN+L9tHpaIzmwsCQUOl/E5IlzGObmC3k9QOTVjgDPUPesjg9nM/yzbJhudK+YZhTEZiwNdBBO+j2aIkoe7yV/gk6TxwbSkPOLGzLaEHhiFD2OCFR2XGSo4+IUTuAEC+rkQLrgW9zgYwJq60rpqtk7OSMtzDwKZpucPB5qmbd/ZLhngNPrJhAnhQR63LUvegevBjx40atzwy8l1jswDRp4rnOPdTdZZSQRBG36cyLWbPpVEXmUlPgYDfnAY6oIg+5tx3xVNB7qpsJLRFhpJNpWuO8eeIAjJVce4ytM5DK+YJDfcVK3dUcuHYRsAXNMInWzl6oONEe9mq7VBY7ia1jy/oBzJU+r8aVYj3ttkJT1eZoGW4sZFmKoSWe8PrsGrIgjoEl2I8VC2OeZU6jgO2uPaKUx3Trzq3BGAZX5Wg0CcOyIOOLivO7aXLOI+IlPxN4FB5o0zzq9kM9cjsEfbcKREzwZrbu4n34+jIo4DHliRsi20ZWWKhHTRjT9SpOI9l1BMg75RqDngPZW5VtuLpISfzOHmkg7qZzJIg1duWvOkH07UpL/CB/SYOHKokQ0Q7VvvlLOzVgHeKpbI1leuBGFxcpl4ouXYSDVPrzpIrFpY4/zt8BIj0jFIu3QzoyzURHdNhQTP2B/UTDgU9ZNUU1CVWC8EtCZ3JSHVYmlB0sKquYaw4O5JdEe906viCVg+z2i+fseBk5EDWxR08R0h8Fxe9jsnhSAEW6dw/dmr7Pz8eCKEyeRHOlbJRlTtk90hW0vGyo2s8I9tQBIgN9podyHx4oCpSa75dfvDjN+tBry8oVdL3kKjbzecAKngzcA87ttJp1texRhXT3ArQzmKnEDqWwUG42Wy6duT6JqUbxjxBesDlyx2uloyY4Nh3BhhJewDRNdJ4YuZQPrKYujrk0w6/T9DgbF7syeYPwAAzwzKOGCG1zrdgopaNxGleRuPHIx8ESZU1D1NIMw7b5SXamorfWhtJIc3WJegKEvHaN7ccVOKqFLVRzkCGKDvRtDJsXR5ocRVp4d1yVvF6R8EqmctcVNdHvKtXzjMoSrrpFGAxlTEAe0mdQjb7clraxfQKaiM6rDibSwWHD1HGY0XpkwBEt1M7EdYRHGWXN1WbH9Zj2fCupea5USCawNz6Ym7zhA9qOXc+3T2MjgqUX1o07C+8eddd5KhPxVi/mhlwwOzN7PMCHRUzUqkW3EmWPCQm2AAWGenkVLjSHTc/R10QQP1d3GIhZSN8eYzGtUKEhSV94qIkCnCleje/zOkqdNV6ADhuc8g+2kGP9mv9lcTAPIzAe6FVz2GzUwTwzf1N1oJHcPI3cHInfMLR3ouyFGc0pzBtjsz/NY4pCQFOG13FwRoDJQsYXWqzWJzRJ2b/mknlcoQOg02q2cDboDCyUw4a/I3H0oC73B/UXqL3LaFRwhnB0SM7Uf9yMF5udV0yjhEwhNOhNSz3x3kR1bhm91BDJaQwD9fzwsrf0fRHrjtypJ4bMWySEdBfvMKHz+EzvBaLhBMEUxQ0Y0U72Ldyt+pYa7VSLkPrYZzH5kcng8QGHU7wTOLGCLwsc03cQWnbaIFNS3B7cxaEAVudcvDkxy1k04S+jcv9BbRSJfGkoQhbtRCR7aniERg7Gl7Aurwc2HZhnOpdJvSBLpjGgENwng0RBDkFCl5VxmUthquHZs0PIAT6fuXHXhXNkso+fS2w4FkoxLOEaOcGcMwhGfy7kOiSdU9qZFffcPxF+g4c5nobQXbbZelL8CsFiEFkGW0NWZwu8oXjaLzEk3H/IDI6ULi23Qxezv4qArCVJVyHUR21UA0+L3IAnk8fitrhQ7Q4CdPBtxskX/Gt8mXkgF1DaAy4uSxeeOMhwYLqjfvqcsrrG9g/iv+G0SONFwpw8P1miAoV6CuoswAZo64QWamre9dV21Km93vwoic6uUdnyjP1xLFZkFVAYFeWye1GEy3M20oJThgfmFXjhFzGkBVuDTMVtRpISV1192WMaRz60XKX7I9JDYVdtLE4xBCX16JkzHT4aevmL/ySXxg4wcu/QFwIFHQFdIWkKP3YEeS6iEKX8eKYqmyVgthyd7+k7A0A3qtXFrahqi9Fe6X72I/xldM427xYQJcCGd56jjtfwgexJ3Ytsz3nNA5F6I+YbIJglnBbfhc4QE8rGIaurhDY898+dwGzmV7zcNHw7lRIdPk71c8ltpaLXhL4AByXY9mwKKfZ66h9nw1rQlocmCM4VRweyqQljtyFCv6ZJONGwFQl6W5KvVT88xGDiCVsB74Q/MR0JeWgQDEjZySMqACPUK8LR+Nf6xoyVgcFHGnu9/FvSZnnitzLjQFNKwQB/Y9BPYOE5S1wUkbYYZJfQwgjluFuwnDH2hFZdUtuP8WBxJ57ew32KGKtain3h6RBLNqTNstadyORFDNiobU4xG+L7Q2eKkMF2sGxH0wvD+K12ozNWJ1lttQj8kDqMVjLMS3KRZSZXvxgtTLQR3hDy9kBlR0+Yg/YXlI21mlu8AAG6jj6C8Ee25kCnvvYzuwAM1z+Xa1tNFJI5FiUNVJjcaB15BH4cFmUYe7zuOXwOssn99ZWpY25xpFy/FV0p7uxQOZNSVh+xYZJMNO9CoBi2pMAAvRo/jLmdVECmBLNv5Bomrbj08ZQBzHnGg/vLUo4/RIiQdQS4/l5zmvGt+mcwy2y+BpUmq/FtgpfFf2OFr9jgf7ezo+YdKVPx/drkGTRnb8EV2MIpMy1IqCrDWJEPK9NhooO/oB/r/MnSwyo1zUZVu4v9zmnTcEPOSUvYnFEw46pKmsOSh7EEO4qQd42FNVrcgURW0S2pb4aQofR2NHRUmTKyguqPs1pct3pV6pTKBa/KH8FgwJTtb6czxUMhgR4re+ur+QIOc4W1R3pMMvkXl2CtL5ArjjQqBb5vI04WHnJxFfGQcEHFyP2ldgHD4REZfzXSPCeAWMNsbOt3SUBHcRlDl3eAATmaIUDtP5MjnIu+uGwlGxnQa6Cy97s6N2P6p5WfBBCnNvixo7E9XXzFyRagINXrCMK0UiKw1xFVJYCLwGAgzBzO7U+CNDqqyxiXPUzvHF4sNL5OGJY63B+14JoDHmPWVkT1scud7MvVol3KR+nHAeI4pyfVz6HD075UQqDo/dkTeCGfYuU9jAZbrh373XLnInRjfidx4cRFo13zwAtecJN6ZSE8tWuNEaZnib1nfy4KEC5BDqpH89m8YgNrb0F5mV8bYmAyinzauq1TmpSD+PcdjSUYsAqBTBDSPtAXNucDh5gWSPGs6mI1dC2Tfc52804tcYe8/CbuPFMWvtLit+T95kFZF4/dJIjq6iT84QWCR/h0pYCT4vjfS3KBK4pMgTeSX7adSpjY6C92txBDeDvaRNaATx53lqE7erjZbcsOa/AblGsHrW2SdkSiEwPwFzlisdyVwcKeopOtRgAuABFqrK7owEUg8h0kMkR9Abr7Zzy+PB/rHIVG5A5FpjR87t36CejZgDfrkit5BQdyNnRb7nAm6ZrPhqWWLbbtWrlaAqFvPGUEBBXL46AL32XhubvlhKTcy58qeD/chERLneTkCpizlApxaCBqKZvox54UVB8YQSbYSQpMa7OwK799y9x1ML+ykB0eexuuU13oIgKu7s/e/j+eqofrvdZtIGNTUXLvIQJJuhvnWEKbuRaFczEubQ1Cbyb0f9MXhw9BwXIyHAYnMvYN/UpegmHRws/Pm3Q/0tPsKPPClF4UcAHwHWJFSDXN73mDD15gSzFeoGA/C6p4SMjC36isA9f9mORo4Vubj2CRn586Bxvg+30qGQJGU5cGhQp0f8UA34QNbQ6mu00LWkji6kyKlmPUDx0Fco0XTudrqlPzDsPZNicSKDsM8jP28erXjBb6yj7s3kkuuFwcPllXt/CkSAQB3GUs31lKqSshTCcV5aMWp5d2G0lXhg2MsJeNW0ynW8M3MVM8Re9QlAQTZ5s7uYKspSzUk/Up1NZ5jNA8XuHNPzRICW/K+KyOBoWtPkfWIeVHzKFaAFdhGdJVs3P0ZYktpMyDb5n8pDrHqJF37gLpTJSOmm6fybqgThAAYlsv4JqvhVrpJ8m3oZr+9yHxC5H2C2d8JM/MFhHoWaszK7WJPU0+eSt/9QZcBKicF09O/cGUIraIOzIcO1ZaAY7WwVFIO0wTa30003MG5/3qUlI9oTBwNgrI6b6v5UgCwc9IFjDsL54u6l4EifgHuSRNOGiwMzwA2UzApKILkcjcz8yOfje8aQbglydIGIwP2ZhN2hfY4NTgFvJ+432UU5Qk9fL3FpHRTqdTDztrkNPa3/kNieXOm8f3BahjFklKc/AuB+YqW6ab4KfgTjnIqUvwXsBwONxrx3eKXSGI5GfuvTxEbefOEhWsBBLWmf77fRuhp/RcEZmHMS42qKEspVDLxw5+KhuwRBRRiKAzIFPRlSE8CEEyYJY6b9KbcRZaPx/CjtvayOndgGbZ3m8jcyGIU2QS/bDEW2gKBygAe5TOV48AD41QaqGEGee0mFvUHGFb0yj86vwGpxr/a/BB7tWVNIgucV82dFH9qSIjAkDhFDUSlFO3feg3U4o1rZ0qVAT6scCByFCf1vwV7Pap8JFLM1GZrgQB/ThFUCKveTK2G+is1dY6m5fDQGMYUNsiBO/BCn4J2QfsPabDgULj18iMmB0JrkdU2onk5QUyFhGYt6C06WKMMveX50+XCpI71KkHXd4MVcSM8jzK00oljkPdOeCAUYB5ZPdCv6UwFIKK3YPoHNS4ETVrpcCBGvk8Jdx2nvstI0WHUYGJ71EOzUFUwCAVqosu9DCRlphuUr/gwfQuHqYW37XcEqsBvkiLsh2c1jcZ+xd3b4nQpxnL1vispc3nN+DA1Ej9bUTAHC9cqxDE/ZZbDbgmutX3vfA4DP5SAzTSq712W0vFCJvlFW1rapdaLrghOIjcmKpW5JQediYCyA/MqXenIrEcbUwtO/EG5VvHpv/Ss8TAWmSVi7BkhhI1fwkjuVly67D6Wq1Jl/MlMfoZJkD8Js2NwfPe63BeUXbi6Ndcf90VjGXjIq27Q2/oTUnwXGn0maLFKcCrZIn7hjiAq7bRMWsAeQ2amcMx8R0axj99cE2wudZZrGdfwpNqRqQa1VQgpqZIWDvqk1ahoHxHwtzvw0y3JTnuU8fNv5y0hj/yZW0mnK/J9V0BcCkjROt+ShJYbQU8zGpLuscJC2g8KRHF7MpVWjPAIltZiP5R9JnMR0HUavOoxbcwYgQ0bD086wcNje0jmPF6SB2Ia0YytFg+WWcH6KO3Fxmj6oywETZPnUpYM/VwurkzDmPG7l1+5eOWTbos04wiG5bvLEVJTovp/JZ3xUQyJM+48OH2xgyI8tFf2bXod9CjCP5D+ykt7GXE4O7JMunPOKQ9KOC+p0W4FsENn5bpFy4bpP3bhnO2XRagRTviA7gKQSVv0+AF3O3eSX5y9BHa57POIdfumEN+AI5i1vg3+MrxTvnNqlmyhI5zPc49KtZ+dENc5iIaHwMC/nC/m4uer+QpqnHEscwiMEZDZBK9hvm+181kuUoBSeUY3yJ40pNGwan28E32EXR00igzw3bocigNMMpbu4mbONAKZ5PvT8Ckyycls8uBf7i1pYd2Q8OzgMlbf0qIixqASJ/PmJ17pO14BZ+sz0iKT6wghAa/6rnkDFX3WWmKJyfwdxziBtwTDPtMC5xzIRTZDtwLp1iLmWnFL7FS13zWlS6L5uuejuvpXDAaz6vwcxJ3mL5wWY3IqDBhr3V/RmR+37sr75XLCPqpGtjx8vXJI4I0gpg6+YIXJ03a2oKHf6IncntGehQcrCzYBxMQp6NIR8qxIqcuF0tlER4O2dxMdfKjsjmMSPUNmoq+Lgj3XVaKsGoRRN4VgucyprtzJkOtj+3hOyvpyRjjLN9Ff+NSYyRPtG90CDcafX2TfJ/MtVGrc66yejyr6iLxwBferWLQadrrWM0iue/PtBd49Xdjtp7sc13tpXur96v/y5Rl5bVkA7jfF0mNrQV9QiG9dyE3RUa4CqVgQ1ZPn6lsf79yyMKbPh0W4QK7ZZDOnfxnOXOSXhPEwSzgcCWtHM/Q2W0+HB7XR2ctwAu01olVeUHDHwlaaTbDfyyBkrUVwYQ461xe9fY/BkLqLnfp9sI8RSEjAP7WT7l7p8eNrIuCMIeBjfe8YVPD81dx6VC/MCVUHJ1BJ4ZzuoVx0XnhkBAxgSVqIH5Vz0OkSMNXS4vC3H0xeVEgwtNKXl6aE3t/MGmRkFZ1iYoz0K7b9Rc5tqhzS2mQoEd3MAfVqOfcWDVSRJQs2gX5U3pfoIoz0yqfM9mSSYd2hxzp3Z/hs7vhzzO+iG++pv8F9kA5LnY2trb1iZ0Ohd0jJ9Te5/IM+rsmNYBLd5kcD0HF0fkKbKqSdGN1Msm2WOBTQOtm5NgfiQxYQRESFJ44tOp6/rffWDVYh8DXDxwOWRkoClzMNi6pdI9XMSB4R1k2MxVBjYG5x1fZloHeryY6Ts05OpDRTVmIiUZ/HsVLy408/Il7SVkhARG6c2JIKFlXV4/g5xPUZIf3HnBT3LsbNm2HGO0KJ6g9kqgd+8AATGp5+7tX3fihuuV4h4cUmAfcIUgFb2wMDYFsqSFo6vALeiSkfDf+nYiykklEfmSeoRYJhBLFV98X+jk+wX9zMnmyqERFijRNaEfCi/5wVmlEaz07N4Rqa3Q37+6K9Nu6vFmuXvk5h7z3pJXMIHyi5xR+8fTeix6iCFG269Ky1NMWStQ9Cw8DZxFMh6YMfCWZpku6Krv+X9GxbiJfAzEaH3/oup+bAQrZMoRCg9kquzO/ZAJbV1u9q96PXJK04NeypXedZExxUGyLTvZzp2psg2ESNUo5iWyKDNaBJwEHcYP9uqLSeqCb1pcHzW+hAEeRhx21kEEwPk6kRKwFiDVk8l24dikpD0iMExv94mfBXC3bj6FsU++0tNVMfCrRCmXSqU0pejK+tM8TkFUAy1DPNlLfGyPhJMYri5a4IHmPuNauGAXmKLXBY8Ehezpen3sRp8QR2GHNUsP7+UedeCV+p0ohZu89vsKJvvJH5b4dFYmsCKi/LwOUW40NwHl+ue7udH9Hr+5OLLT8YNuz07PwGScS8GMZIc1R8trNYDrE4fUjU+FUTDMfCndFebSld+/x6yxeoCyxRDUQUZ4WIj2CJR8lWks4R0D/Rw0r8M6g6nGSHAjInALs/hMMVZfBI9sfYPEN24fKmf62W2ik/iz3FtwC+L8UaGD8Q35lZLnMDGGOA1Ann1wl8WluD77r2QC/jPyCA+sZYzZbDO1CFIVPOmRrLAIxgfu60TJgb8O6VEkTUyd7VEDZXs8shH6JM/aMxtQyyTPOpC/rRhp4vgaz3hb2q1sEWmiqLf+J1UrgBhS+uB6umHCT73FK3iFqmEyh7FZMLPxS8hYvs8fZmz0ku+8o/H5p46a5QOIzua0VD/2Cgj4TrYO298F1Ede3MX1GkDnCXU4i8wKZB96UBglr4BJlWxXhSfZk3vOLWrGWBAhqqJrO3KEQyYo2urWwF8XrVUGQl6Hm3GxSa9uGO6PJ17X++4IqZS65kVKCa6ABdcjEYHB4AONi/PwBL1Cp6CQYLFL5bo2Ck+KCG2eOGdW0c94519tF6GeE6jXNaXHpbIhUahFiSyFDRlkX0wiGMHRYtaDdXC9QCsXzL/aPhMeno143zCyhYYzLKoJ9kJCx4Jg6UMNOI1pB1OOtjCyy45TKlr6oyGhRLFStK2ecxRpZBEiDGHHR6MLKCje+nau5fFssv8sXJQ4Sayy6mqB6XMColw1uwwtu452arrlp2fSit+lKvFVGP6rA74pzsihQZU0CljMKdG2uyIF8EbVXEO8SP5XVvKo+/tbj5HRyVdIMxmWmXmTUHS+8Pp4ZULryp2CHV4gRRPs8ECgfoOVpGLsoJkljz7T3Y7hAq5taepw4gSt68uf+P3/0BquiQTRqAOgKbzcxu0zFQxtVEI4dvHp9s6yNpHPLcKm5sA+IYqbo2UR2bNYrAk0rT5RUC+wYKIxxXYuRtiVqMh6tOqB5rtZnNNGobWh7mBciVIeioPvwPQS+zjDPpuWxMuzr27VoHNYs+1stj61DWk1k+iH91VBYNxIwHOwZzcbAIG8IjvljSLuTAUdNmFEP/vD+FwMSsAtSbVtt6guTeFHOCkQ5+v5sam7VbOAXwo42MLdaJTMVoldl7Ug4YufL+/cxpI/cNIYsPJ4Lwgfqa8UcHym5YcmYXnLEV+zXOCPJmPehB+2SaqjpcBAUenueXv3sPNCzrbgA7fUuKzYcGMeyqWi7giguBTx2KxSE2kzwLjjw3lo4jyuyN70vJPW8sAX19Q8egNEUqbuShhmsq4ZPm5Nq0qMqXqkbGt/74RRZ3MHlH3M9a+QF6xR3bBNaplC5zuJ2NMQVr2qrf7int8AbWKNU4JOY+j8D4OECUR3N60Dv/Ek+r1KRdzL4K/H5DcYiumrnvWARey5dO5hATffuiZ6ah2bjoAl72CthK2yloH6LtTX+jC6vzNyUZHX/Z+7Bztm5oFjAy+FqyflFNFcx/VOoqKXFlgzWRaZo/3Hb09ZA0uIvhTp6vUACmyJSuCCpX4Nz2syLhP5HNmDqBfXLBOcbN2t4qyoH3TFQA+FfuWFjL0YGslKGqsA/KIkbQlATNWEC0wRHrhRnVtdOmA5G5VZe/HHWhQ77TRKbaYMXwBq9G/0oELtvnrWG4C1FVJ6kdTVxEuP2qLiIT0HUq8cgEwC5M1BoZnROeKpOcw03XwbgS9W/qFwfgbYpCXYtuH4/kuYU7SlIMYgJflLYupxhG+sLryPlrx2bgApZmP45mBDvOk4eHVTHgfoJ6lPzpBEbmFUSUN2Xu9LUl5CdkMth/a1D1NSh0LpJEqMj29kW7lB6FFu44HQu/bHiBrnVnY6Jnj57NN2pun/wRFKg45yZ/VeXHsbDdvrAl0w/u9YyoFMf/01zAC1gXMoooJYsgjZ7ldkxme2LLjquJtIcJZH27bBzaXP5oz4vaGLzvmL47tUiMz+fxeYXlsMRiyv0QcQUoLI1BZUCJ6NS5kkMscYWjbeqoGXZZUmJ+AOeKLweLrUtmESgUQwO09zKZwZp4HoOz1GSTRAtoMSg96YeN9Os5H1bf98itID2atHmh6GM+x1hIaDPO2AdC03RwxNCwsCW3eXFYIe8wTeHhYYPQXi4s3lRHu+jMkKBxFg8JbuNujYgbKQ6ngtiJf3Cue6p3q6LYRi1MufMf04j+ElxSvQum9W0Eshg4f3yCAAjpcPKD3IWkBnWcMYKZLmTEJu7mK6UVa9ypT/bv7F4HCMopTyURokvun2ssCEx0sQNmV1lGRxuLRK3t2/6dr+nNwF9s/wYlqeii46/4SOhBY+kKtkBvmHSP4T/06WzoZsOY40IuDnFpctc1mzDRNihu5QuYlUGVbJffklYg1UOVNgfJCS2XJpXdHqhlodPbnvC+ZRiPtgJgfLszNakyufUW2fjnagC22LgdZPXPS1AJAhDDA5+CYaeNUPbf8TyKFHdrkh0dCAEzqGct4OZuQ587ooRBZ6uIZ0IEnKXzX/FZij3hBJwYdPP+z7CAwvfT7jbQ0E7kkkiHhZugDPLv0eEnQ1iMqhnYzdKSMvb67y2VCaphhgdG4X/uBn8Ku0kBYPiJIPUr4dRW8HA0m6oprCGz0n3NKID0u2rSzmD6GNO5tjREsPk7+TAVBY9YAR15jTzhUqSEGF2GRUfIyGvjpxXBFFRVbeSXBEjHH6KvXfJAAAISHfsaZpiLAAFfml0wUMFs3kJp7O/8fVjzOVC4y7uuJasJGDH7gJc5/grl+hpxF8yZtWeQqNQ4xZv4T+yuFWvwd3o91R5YOiFoQfFJQWNnCZv2CVtmOtqbdKw1ffGwmc2xGCQv0bwOBMaStTUDCPZrlN4tkJuDgDHLGJ86wMZSL5ll9Ir9nShI34ojws6arTVTCgH5xpg97XDA/Mi2VvBeh06fHJ0pYB+QR8IB+FOI3fSzorw63/GsF209DTwbpV/pAH+MrgALjmAvi2gAgKwYNbT6jpfCZXWAhDwzq/jwUALgUUo4fAj/br9dJwEQOgpW6wb00GZGtfvPlgcDQW/CZID5qpXERZiMIIuR4/SCcstgXxHbeO0bK8J6gA4I4IbwZv1QkbGWZBd4AA"
+                >
+                <span class="roster-player-number">PRO PLAYER</span>
+              </div>
+              <div class="evo-player-details">
+                <h4>EVO</h4>
+                <p>AGONYHQ · PRO ROSTER</p>
+                <span class="evo-story-link">VIEW EVO'S STORY <span aria-hidden="true">↗</span></span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- FOUNDING LEADERSHIP AND CO-OWNERS -->
+      <section aria-labelledby="leadership-title" class="section leadership-section" id="leadership">
+        <div class="wrap">
+          <div class="section-heading reveal">
+            <div>
+              <div class="eyebrow">The people behind the name</div>
+              <h2 id="leadership-title">Founding <span>leadership.</span></h2>
+            </div>
+            <p>Meet the founders behind AGONYHQ. This is the leadership at the heart of the organization.</p>
+          </div>
+          <!-- FOUNDERS: update names, roles, and profile images in these cards. -->
+          <div class="founder-grid">
+            <article class="leader-card reveal profile-trigger" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="profileDialog" data-profile-name="Vyzno" data-profile-role="Founder" data-profile-background="As a founder, Vyzno is part of the original leadership team behind AGONYHQ. Add their personal background, competitive experience, and what first drew them to Fortnite here." data-profile-journey="Add the story of how Vyzno helped bring AGONYHQ to life: what sparked the idea, what they wanted the organization to become, and the role they played when it began.">
+              <div class="card-meta">
+                <span class="card-index">FOUNDER / 01</span>
+                <span class="card-tag">FOUNDING LEADERSHIP</span>
+              </div>
+              <div class="leader-main">
+                <div class="avatar">
+                  <img alt="" data-fallback="" src="logo.webp">
+                  <span aria-hidden="true" class="avatar-fallback">V</span>
+                </div>
+                <div>
+                  <div class="role">Founder</div>
+                  <h3>Vyzno</h3>
+                </div>
+              </div>
+              <div class="leader-foot">
+                <span>AGONYHQ</span>
+                <span>EST. 2026</span>
+                <span class="profile-open-hint">VIEW STORY ↗</span>
+              </div>
+            </article>
+            <article class="leader-card reveal profile-trigger" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="profileDialog" data-profile-name="Alex" data-profile-role="Founder" data-profile-background="As a founder, Alex is part of the original leadership team behind AGONYHQ. Add their personal background, competitive experience, and what first drew them to Fortnite here." data-profile-journey="Add the story of how Alex helped bring AGONYHQ to life: what sparked the idea, what they wanted the organization to become, and the role they played when it began.">
+              <div class="card-meta">
+                <span class="card-index">FOUNDER / 02</span>
+                <span class="card-tag">FOUNDING LEADERSHIP</span>
+              </div>
+              <div class="leader-main">
+                <div class="avatar">
+                  <img alt="" data-fallback="" src="logo.webp">
+                  <span aria-hidden="true" class="avatar-fallback">A</span>
+                </div>
+                <div>
+                  <div class="role">Founder</div>
+                  <h3>Alex</h3>
+                </div>
+              </div>
+              <div class="leader-foot">
+                <span>AGONYHQ</span>
+                <span>EST. 2026</span>
+                <span class="profile-open-hint">VIEW STORY ↗</span>
+              </div>
+            </article>
+            <article class="leader-card reveal profile-trigger" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="profileDialog" data-profile-name="Lux" data-profile-role="Founder" data-profile-background="As a founder, Lux is part of the original leadership team behind AGONYHQ. Add their personal background, competitive experience, and what first drew them to Fortnite here." data-profile-journey="Add the story of how Lux helped bring AGONYHQ to life: what sparked the idea, what they wanted the organization to become, and the role they played when it began.">
+              <div class="card-meta">
+                <span class="card-index">FOUNDER / 03</span>
+                <span class="card-tag">FOUNDING LEADERSHIP</span>
+              </div>
+              <div class="leader-main">
+                <div class="avatar">
+                  <img alt="" data-fallback="" src="logo.webp">
+                  <span aria-hidden="true" class="avatar-fallback">L</span>
+                </div>
+                <div>
+                  <div class="role">Founder</div>
+                  <h3>Lux</h3>
+                </div>
+              </div>
+              <div class="leader-foot">
+                <span>AGONYHQ</span>
+                <span>EST. 2026</span>
+                <span class="profile-open-hint">VIEW STORY ↗</span>
+              </div>
+            </article>
+          </div>
+          <!-- CO-FOUNDER: kept separate from the founding leadership cards. -->
+          <aside aria-labelledby="co-founder-title" class="co-owner-area reveal">
+            <div class="co-owner-intro">
+              <div class="eyebrow">Separate leadership area</div>
+              <h3 id="co-founder-title">Co-Founder<span class="gradient-text">.</span></h3>
+              <p>A dedicated space recognizing AGONYHQ's co-founder leadership.</p>
+            </div>
+            <div aria-label="Co-founder profile" class="co-owner-list single">
+              <article class="co-owner-card profile-trigger" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="profileDialog" data-profile-name="pxlar" data-profile-role="Co-Founder" data-profile-background="pxlar is part of AGONYHQ's co-founder leadership. Add their personal background, experience, and contributions to the organization here." data-profile-journey="Add pxlar's story: how AGONYHQ began, what inspired them to help build the organization, and what they contribute as a co-founder.">
+                <div class="avatar">
+                  <img alt="" data-fallback="" src="logo.webp">
+                  <span aria-hidden="true" class="avatar-fallback">P</span>
+                </div>
+                <div>
+                  <div class="role">Co-Founder</div>
+                  <h4>pxlar</h4>
+                  <span class="card-index">AGONYHQ · EST. 2026</span>
+                  <span class="profile-open-hint">VIEW STORY ↗</span>
+                </div>
+              </article>
+            </div>
+          </aside>
+
+          <!-- CO-OWNERS: this area is separate from the co-founder and owner areas. -->
+          <aside aria-labelledby="co-owner-title" class="co-owner-area reveal">
+            <div class="co-owner-intro">
+              <div class="eyebrow">Separate leadership area</div>
+              <h3 id="co-owner-title">Co-Owner<span class="gradient-text">.</span></h3>
+              <p>A dedicated space for AGONYHQ's co-owner leadership, distinct from the founding team.</p>
+            </div>
+            <div aria-label="Co-owner profiles" class="co-owner-list">
+              <article class="co-owner-card co-owner-card-placeholder profile-trigger" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="profileDialog" data-profile-name="kize" data-profile-role="Co-Owner" data-profile-background="kize is part of the leadership supporting AGONYHQ's direction. Add their personal background, competitive experience, and interests here." data-profile-journey="Add how kize came to join AGONYHQ, what drew them to the organization, and the responsibilities they took on as a co-owner.">
+                <div class="avatar">
+                  <img alt="" data-fallback="" src="logo.webp">
+                  <span aria-hidden="true" class="avatar-fallback">K</span>
+                </div>
+                <div>
+                  <div class="role">Co-Owner</div>
+                  <h4>kize</h4>
+                  <span class="card-index">AGONYHQ · EST. 2026</span>
+                  <span class="profile-open-hint">VIEW STORY ↗</span>
+                </div>
+              </article>
+              <article class="co-owner-card co-owner-card-placeholder profile-trigger" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="profileDialog" data-profile-name="mercy" data-profile-role="Co-Owner" data-profile-background="mercy is part of the leadership supporting AGONYHQ's direction. Add their personal background, competitive experience, and interests here." data-profile-journey="Add how mercy came to join AGONYHQ, what drew them to the organization, and the responsibilities they took on as a co-owner.">
+                <div class="avatar">
+                  <img alt="" data-fallback="" src="logo.webp">
+                  <span aria-hidden="true" class="avatar-fallback">M</span>
+                </div>
+                <div>
+                  <div class="role">Co-Owner</div>
+                  <h4>mercy</h4>
+                  <span class="card-index">AGONYHQ · EST. 2026</span>
+                  <span class="profile-open-hint">VIEW STORY ↗</span>
+                </div>
+              </article>
+            </div>
+          </aside>
+
+          <!-- OWNER: update the placeholder name and story when ready. -->
+          <aside aria-labelledby="owner-title" class="co-owner-area owner-area reveal">
+            <div class="co-owner-intro">
+              <div class="eyebrow">Separate leadership area</div>
+              <h3 id="owner-title">Owner<span class="gradient-text">.</span></h3>
+              <p>A dedicated space for AGONYHQ's owner and their leadership profile.</p>
+            </div>
+            <div aria-label="Owner profile" class="co-owner-list single">
+              <article class="co-owner-card co-owner-card-placeholder profile-trigger" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="profileDialog" data-profile-name="Add Owner Name" data-profile-role="Owner" data-profile-background="Owner profile details will be added here. Update this section with the owner's background and role in AGONYHQ." data-profile-journey="Add the owner's story: how they became involved with AGONYHQ, what they want the organization to stand for, and what they lead.">
+                <div class="avatar">
+                  <img alt="" data-fallback="" src="logo.webp">
+                  <span aria-hidden="true" class="avatar-fallback">O</span>
+                </div>
+                <div>
+                  <div class="role">Owner</div>
+                  <h4>Add Name</h4>
+                  <span class="card-index">AGONYHQ · OWNER PROFILE</span>
+                  <span class="profile-open-hint">VIEW STORY ↗</span>
+                </div>
+              </article>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <!-- MAIN STAFF SECTION -->
+      <section aria-labelledby="staff-title" class="section staff-section wrap" id="staff">
+        <div class="section-heading reveal">
+          <div>
+            <div class="eyebrow">Behind the scenes</div>
+            <h2 id="staff-title">Main <span>staff.</span></h2>
+          </div>
+          <p>The people supporting AGONYHQ behind the scenes and helping keep the organization moving.</p>
+        </div>
+        <!-- STAFF: update the names and roles in these cards. -->
+        <div class="staff-grid">
+          <article class="staff-card ceo reveal">
+            <div class="staff-icon">
+              <img alt="" data-fallback="" src="logo.webp">
+              <span aria-hidden="true" class="staff-fallback">S</span>
+            </div>
+            <div>
+              <div class="role">CEO</div>
+              <h3>𝚂𝚙𝚒𝚔𝚢𝚢</h3>
+              <span class="ceo-pill">✦ EXECUTIVE LEADERSHIP</span>
+            </div>
+          </article>
+          <article class="staff-card reveal">
+            <div class="staff-icon">
+              <img alt="" data-fallback="" src="logo.webp">
+              <span aria-hidden="true" class="staff-fallback">A</span>
+            </div>
+            <div>
+              <div class="role">COO</div>
+              <h3>Apollo</h3>
+            </div>
+          </article>
+          <article class="staff-card reveal">
+            <div class="staff-icon">
+              <img alt="" data-fallback="" src="logo.webp">
+              <span aria-hidden="true" class="staff-fallback">S</span>
+            </div>
+            <div>
+              <div class="role">COO</div>
+              <h3>Scar</h3>
+            </div>
+          </article>
+        </div>
+        <p class="staff-note reveal">AGONYHQ · Founders & main staff</p>
+      </section>
+      <!-- VALUES / PRINCIPLES SECTION -->
+      <section aria-label="AGONYHQ values" class="section principles wrap">
+        <div class="principle-grid">
+          <article class="principle reveal">
+            <span>01 / MINDSET</span>
+            <h3>Compete with purpose.</h3>
+            <p>Bring focus and intent to every opportunity.</p>
+          </article>
+          <article class="principle reveal">
+            <span>02 / STANDARD</span>
+            <h3>One team. One mission.</h3>
+            <p>Represent the name with consistency and respect.</p>
+          </article>
+          <article class="principle reveal">
+            <span>03 / COMMUNITY</span>
+            <h3>Built together.</h3>
+            <p>Players, leadership, and community move forward together.</p>
+          </article>
+        </div>
+      </section>
+      <!-- COMMUNITY CALL TO ACTION -->
+      <section aria-label="Join AGONYHQ" class="join-section wrap">
+        <div class="join-panel reveal">
+          <div class="join-copy">
+            <div class="eyebrow">Become part of the community</div>
+            <h2>Your place is<br>in the lobby.</h2>
+            <p>Follow the journey, catch announcements, and connect with AGONYHQ.</p>
+          </div>
+          <a class="button" href="https://discord.gg/9tCTDyVk6c" rel="noopener noreferrer" target="_blank">JOIN AGONY DISCORD <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+    <!-- LEADERSHIP PROFILE DIALOG: edit the profile data attributes on each card above. -->
+    <dialog aria-labelledby="profileDialogTitle" class="profile-dialog" id="profileDialog">
+      <div class="profile-dialog-inner">
+        <div class="profile-dialog-top">
+          <span class="profile-dialog-kicker">AGONYHQ · Team member story</span>
+          <button aria-label="Close profile" class="profile-dialog-close" data-close-profile type="button">×</button>
+        </div>
+        <h2 id="profileDialogTitle">Profile</h2>
+        <span class="profile-dialog-role" id="profileDialogRole">Leadership</span>
+        <section class="profile-story-block" aria-labelledby="profileBackgroundTitle">
+          <h3 id="profileBackgroundTitle">Their background</h3>
+          <p id="profileBackground"></p>
+        </section>
+        <section class="profile-story-block" aria-labelledby="profileJourneyTitle">
+          <h3 id="profileJourneyTitle">Their journey to AGONYHQ</h3>
+          <p id="profileJourney"></p>
+        </section>
+        <p class="profile-dialog-note">Profile story.</p>
+      </div>
+    </dialog>
+    <!-- FOOTER AND SOCIAL LINKS: update social URLs in this section. -->
+    <footer class="footer" id="community">
+      <div class="wrap">
+        <div class="footer-brand">
+          <img alt="AGONYHQ emblem" class="footer-logo" data-fallback="" src="logo.webp">
+          <span class="footer-brand-name">AGONYHQ</span>
+        </div>
+        <div class="footer-sub">Follow the organization</div>
+        <!-- SOCIAL PROFILE LINKS: replace each href with the current profile URL. -->
+        <div aria-label="AGONYHQ social media" class="socials">
+          <a aria-label="Discord" class="social" href="https://discord.gg/9tCTDyVk6c" rel="noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24"><path d="M20 5.3A18 18 0 0 0 15.6 4l-.6 1.2a16 16 0 0 0-6 0L8.4 4A18 18 0 0 0 4 5.3 19 19 0 0 0 .7 18a18 18 0 0 0 5.5 2.8l1.1-1.8a11 11 0 0 1-1.8-.9l.4-.3a13 13 0 0 0 12.2 0l.4.3-1.8.9 1.1 1.8a18 18 0 0 0 5.5-2.8A19 19 0 0 0 20 5.3ZM8.3 15.3c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Zm7.4 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3Z"></path></svg></a>
+          <a aria-label="YouTube" class="social" href="https://www.youtube.com/@AgonyHQEsports" rel="noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12s0-3.9-.5-5.8ZM9.5 15.6V8.4L15.8 12Z"></path></svg></a>
+          <a aria-label="TikTok" class="social" href="https://tiktok.com/@agonyesports2x" rel="noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.6 1.5V6.7A4.7 4.7 0 0 1 16.6 2Z"></path></svg></a>
+          <a aria-label="X" class="social" href="https://x.com/TeamAgony__/" rel="noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24"><path d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9Zm-1.3 19.5h2L6.5 3.2H4.3Z"></path></svg></a>
+          <a aria-label="Twitch" class="social" href="https://www.twitch.tv/agonyhqesports" rel="noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24"><path d="M6 0 1.7 4.3v15.4h5.2V24l4.3-4.3h3.4L22.3 12V0Zm14.6 11.1-3.4 3.4h-3.4l-3 3v-3H6.9V1.7h13.7Z"></path><path d="M11.6 4.7h1.7v5.1h-1.7zm4.7 0H18v5.1h-1.7z"></path></svg></a>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 AGONYHQ. MADE BY IXYI.</span>
+          <a href="#top">BACK TO TOP ↑</a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      (() => {
+        // Mobile navigation
+        function setupMobileNavigation() {
+          const menuButton = document.getElementById('menuButton');
+          const mobileNav = document.getElementById('mobileNav');
+      
+          if (!menuButton || !mobileNav) return;
+      
+          function closeMenu() {
+            menuButton.setAttribute('aria-expanded', 'false');
+            menuButton.setAttribute('aria-label', 'Open navigation');
+            mobileNav.classList.remove('open');
+            mobileNav.hidden = true;
+          }
+      
+          menuButton.addEventListener('click', () => {
+            const isOpening = menuButton.getAttribute('aria-expanded') !== 'true';
+      
+            menuButton.setAttribute('aria-expanded', String(isOpening));
+            menuButton.setAttribute(
+              'aria-label',
+              isOpening ? 'Close navigation' : 'Open navigation'
+            );
+            mobileNav.hidden = !isOpening;
+            mobileNav.classList.toggle('open', isOpening);
+          });
+      
+          // Close the menu after a visitor chooses a section.
+          mobileNav.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', closeMenu);
+          });
+      
+          // Also close it with Escape or when returning to desktop width.
+          document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') closeMenu();
+          });
+      
+          window.addEventListener('resize', () => {
+            if (window.innerWidth > 820) closeMenu();
+          });
+        }
+      
+        // Image fallbacks
+        function setupImageFallbacks() {
+          // Show monogram fallbacks when local image files cannot be loaded.
+          document.querySelectorAll('img[data-fallback]').forEach((image) => {
+            const markImageMissing = () => {
+              const holder = image.closest(
+                '.brand-mark, .avatar, .staff-icon, .roster-emblem-wrap'
+              );
+      
+              if (holder) holder.classList.add('image-missing');
+            };
+      
+            image.addEventListener('error', markImageMissing, { once: true });
+      
+            // Handle images that failed before this script ran.
+            if (image.complete && image.naturalWidth === 0) {
+              markImageMissing();
+            }
+          });
+      
+          const banner = document.querySelector('[data-banner]');
+      
+          if (!banner) return;
+      
+          const markBannerMissing = () => {
+            banner.closest('.visual-frame')?.classList.add('banner-missing');
+          };
+      
+          banner.addEventListener('error', markBannerMissing, { once: true });
+      
+          if (banner.complete && banner.naturalWidth === 0) {
+            markBannerMissing();
+          }
+        }
+      
+        // Scroll reveal animations
+        function setupScrollReveal() {
+          const revealItems = document.querySelectorAll('.reveal');
+          const prefersReducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+          ).matches;
+      
+          if ('IntersectionObserver' in window && !prefersReducedMotion) {
+            const revealObserver = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (!entry.isIntersecting) return;
+      
+                  entry.target.classList.add('visible');
+                  revealObserver.unobserve(entry.target);
+                });
+              },
+              { threshold: 0.12 }
+            );
+      
+            revealItems.forEach((item) => revealObserver.observe(item));
+            return;
+          }
+      
+          // Keep content visible when animations are unsupported or reduced.
+          revealItems.forEach((item) => item.classList.add('visible'));
+        }
+      
+        // Highlight the navigation link for the section currently in view.
+        function setupActiveNavigation() {
+          const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+          const observedSections = [...navLinks]
+            .map((link) => document.querySelector(link.getAttribute('href')))
+            .filter(Boolean);
+      
+          if (!('IntersectionObserver' in window) || !observedSections.length) {
+            return;
+          }
+      
+          const sectionObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+      
+                navLinks.forEach((link) => {
+                  const isCurrentSection =
+                    link.getAttribute('href') === `#${entry.target.id}`;
+      
+                  if (isCurrentSection) {
+                    link.setAttribute('aria-current', 'location');
+                  } else {
+                    link.removeAttribute('aria-current');
+                  }
+                });
+              });
+            },
+            { rootMargin: '-28% 0px -62% 0px' }
+          );
+      
+          observedSections.forEach((section) => sectionObserver.observe(section));
+        }
+      
+        // Click a founder or co-owner card to read their background and AGONYHQ story.
+        function setupLeadershipProfiles() {
+          const dialog = document.getElementById('profileDialog');
+          if (!dialog || typeof dialog.showModal !== 'function') return;
+
+          const title = document.getElementById('profileDialogTitle');
+          const role = document.getElementById('profileDialogRole');
+          const kicker = dialog.querySelector('.profile-dialog-kicker');
+          const background = document.getElementById('profileBackground');
+          const journey = document.getElementById('profileJourney');
+          const closeButton = dialog.querySelector('[data-close-profile]');
+          const profileCards = document.querySelectorAll('.profile-trigger');
+
+          function openProfile(card) {
+            title.textContent = card.dataset.profileName || 'AGONYHQ profile';
+            role.textContent = card.dataset.profileRole || 'Leadership';
+            kicker.textContent = card.dataset.profileRole === 'Pro Player'
+              ? 'AGONYHQ · Player story'
+              : 'AGONYHQ · Leadership profile';
+            background.textContent = card.dataset.profileBackground || 'Profile background coming soon.';
+            journey.textContent = card.dataset.profileJourney || 'Their journey to AGONYHQ will be added soon.';
+            dialog.showModal();
+          }
+
+          profileCards.forEach((card) => {
+            card.setAttribute('aria-label', `Read ${card.dataset.profileName || 'leadership'} profile`);
+            card.addEventListener('click', () => openProfile(card));
+            card.addEventListener('keydown', (event) => {
+              if (event.key !== 'Enter' && event.key !== ' ') return;
+              event.preventDefault();
+              openProfile(card);
+            });
+          });
+
+          closeButton?.addEventListener('click', () => dialog.close());
+
+          // Clicking the shaded area outside the profile closes it.
+          dialog.addEventListener('click', (event) => {
+            if (event.target === dialog) dialog.close();
+          });
+        }
+
+        // Start each feature independently so the code is easy to find and edit.
+        setupMobileNavigation();
+        setupImageFallbacks();
+        setupScrollReveal();
+        setupActiveNavigation();
+        setupLeadershipProfiles();
+      })();
+        
+    </script>
+  </body>
+</html>
